@@ -12,7 +12,7 @@ export default function DashboardPage() {
         <p className="text-gray-600">Bienvenido a tu panel de control</p>
       </div>
 
-      <StatsCards />
+      {/* <StatsCards />
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
@@ -21,7 +21,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-1">
           <ClientList />
         </div>
-      </div>
+      </div> */}
     </div>
   )
 }
