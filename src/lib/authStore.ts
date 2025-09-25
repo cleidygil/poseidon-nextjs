@@ -1,4 +1,11 @@
 // store/authStore.ts
+// Maneja el estado de autenticación del usuario
+// usando Zustand con persistencia en localStorage
+// para mantener la sesión activa entre recargas de página.
+// Incluye acciones para login, logout y resetear el estado.
+// El estado incluye el token de autenticación, información del usuario
+// y un flag para saber si el usuario está autenticado.
+
 import { User } from "@/types";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";

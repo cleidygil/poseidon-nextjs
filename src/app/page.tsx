@@ -28,7 +28,7 @@ const isAuthenticated = false; // Reemplaza esto con el estado real de autentica
         <p className="text-xl text-center text-gray-600">
           Sistema de recordatorios y gestión de clientes
         </p>
-        <h1 className="text-blue-500">I'm blue!</h1>
+        <h1 className="text-blue-500">I m blue!</h1>
 
       </div>
     </main>

@@ -5,7 +5,13 @@ import { neon } from '@neondatabase/serverless';
 // import 'dotenv/config';
 
 // Inicializa el cliente de Neon
-const sql = neon(process.env.DATABASE_URL);
+const dbUrl = process.env.DATABASE_URL;
+
+if (!dbUrl) {
+  throw new Error('DATABASE_URL is not defined in the environment.');
+}
+
+const sql = neon(dbUrl);
 
 // Función para manejar peticiones GET a esta ruta
 export async function GET(request: Request) {
@@ -18,12 +24,12 @@ export async function GET(request: Request) {
       status: 200,
       headers: { 'Content-Type': 'application/json' },
     });
-  } catch (error) {
+  } catch (error: unknown) {
     // Maneja cualquier error y envía una respuesta de error
     console.error('Error al obtener usuarios:', error);
     return new Response(JSON.stringify({
       message: 'Error al obtener los usuarios.',
-      error: error.message
+      error: error instanceof Error ? error.message : 'Unknown error'
     }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
@@ -58,8 +64,11 @@ export async function POST(request: Request) {
       RETURNING *;
     `;
 
-    return new Response(JSON.stringify(result[0]), { status: 201 });
-  } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+    return new Response((JSON.stringify({ success: true, data: result[0] })), { status: 201 });
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      return new Response(JSON.stringify({ success: false, error: error.message }), { status: 500 });
+    }
+    return new Response(JSON.stringify({ success: false, error: 'Unknown error' }), { status: 500 });
   }
 }

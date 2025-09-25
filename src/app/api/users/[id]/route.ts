@@ -2,8 +2,13 @@
 
 import { neon } from '@neondatabase/serverless';
 
-const sql = neon(process.env.DATABASE_URL);
+// Inicializa el cliente de Neon
+const dbUrl = process.env.DATABASE_URL;
 
+if (!dbUrl) {
+  throw new Error('DATABASE_URL is not defined in the environment.');
+}
+const sql = neon(dbUrl);
 // PUT para actualizar un Usuario
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
   try {
@@ -26,9 +31,9 @@ export async function PUT(request: Request, { params }: { params: { id: string }
     }
 
     return new Response(JSON.stringify(result[0]), { status: 200, headers: { 'Content-Type': 'application/json' } });
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Error al actualizar cliente:', error);
-    return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : 'Unknown error' }), { status: 500 });
   }
 }
 
@@ -45,8 +50,8 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
     }
 
     return new Response(JSON.stringify({ message: 'Usuario eliminado correctamente' }), { status: 200 });
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('Error al eliminar usuario  :', error);
-    return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : 'Unknown error' }), { status: 500 });
   }
 }
