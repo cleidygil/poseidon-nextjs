@@ -5,7 +5,11 @@ interface Props {
 }
 
 const Layout: NextPage<Props> = ({ children }) => {
-  return <div>{children}</div>;
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center bg-white">
+      {children}
+    </div>
+  );
 };
 
 export default Layout;

@@ -1,6 +1,7 @@
 // app/api/clients/route.ts
 
 import { neon } from '@neondatabase/serverless';
+import bcrypt from 'bcryptjs';
 // Importa `dotenv` solo si no lo has configurado globalmente para tus scripts
 // import 'dotenv/config';
 
@@ -40,14 +41,15 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { username, email, password_hash } = body;
-
-        if (!email || !password_hash || !username) {
+        const { username, email, password_hash, role } = body;
+        //1. Validar los datos recibidos que sean co`rrectos
+        if (!email || !password_hash || !username || !role) {
             return Response.json(
-                { success: false, error: 'All fields are required' },
+                { success: false, error: 'Todos los campos son requeridos' },
                 { status: 400 }
             );
         }
+        // 2. Verificar si el usuario ya existe
         const existingUser = await sql`SELECT id FROM users WHERE email = ${email}`;
         if (existingUser.length > 0) {
             return Response.json(
@@ -55,13 +57,16 @@ export async function POST(request: Request) {
                 { status: 400 }
             );
         }
+        // 3. Insertar el nuevo usuario en la base de datos
+        // Asegúrate de hashear la contraseña antes de almacenarla
+        const hashPassword = (password: string) => bcrypt.hash(password, 10);
+        const hashedPassword = await hashPassword(password_hash);
         const result = await sql`
-      INSERT INTO users (username, email, password_hash)
-      VALUES (${username}, ${email}, ${password_hash})
+      INSERT INTO users (username, email, password_hash, role)
+      VALUES (${username}, ${email}, ${hashedPassword}, ${role})
       RETURNING *;
     `;
-
-        return new Response(JSON.stringify(result[0]), { status: 201 });
+        return new Response(JSON.stringify({success: true, message: 'Usuario creado exitosamente'}), { status: 201 });
     } catch (error) {
         return new Response(JSON.stringify({ error: error.message }), { status: 500 });
     }

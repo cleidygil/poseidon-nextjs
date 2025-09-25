@@ -1,70 +1,15 @@
-// app/login/page.jsx
-"use client";
-
-import { useState } from 'react';
+import FormAuth from "@/components/auth/FormLogin";
+import Image from "next/image";
 
 export default function LoginPage() {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [message, setMessage] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    setMessage('');
-
-    try {
-      const response = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setMessage(data.message); // Muestra un mensaje de éxito
-        // Aquí podrías guardar el token de autenticación o redirigir al usuario
-      } else {
-        setMessage(data.message || 'Error en el inicio de sesión.');
-      }
-    } catch (error) {
-      setMessage('Error de red. Inténtalo de nuevo.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <div>
-      <h1>Iniciar Sesión</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="username">Usuario:</label>
-          <input
-            type="text"
-            id="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
-        </div>
-        <div>
-          <label htmlFor="password">Contraseña:</label>
-          <input
-            type="password"
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-        <button type="submit" disabled={loading}>
-          {loading ? 'Cargando...' : 'Entrar'}
-        </button>
-      </form>
-      {message && <p>{message}</p>}
+    <div className="flex flex-col items-center justify-center bg-white p-4 min-h-screen w-full">
+      <div className="mb-4 rounded-full bg-gray-400 w-32 h-32 flex items-center justify-center">
+        <Image src="/next.svg" alt="Logo" width={100} height={100} className="p-2" />
+      </div>
+      <h1 className="text-xl font-semibold">Ingresar a Poseidon</h1>
+      <FormAuth />
+      <p className="mt-4">¿No tienes una cuenta? <a href="/register" className="text-blue-500 hover:underline">Regístrate aquí</a></p>
     </div>
   );
 }
