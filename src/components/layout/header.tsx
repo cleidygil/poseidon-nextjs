@@ -1,5 +1,7 @@
 "use client";
 import { useAuth } from "@/context/auth-context";
+import { Avatar, AvatarFallback } from "@radix-ui/react-avatar";
+import { LogOutIcon } from "lucide-react";
 import { NextPage } from "next";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -18,16 +20,17 @@ const Header: NextPage = () => {
     }
   }, [user]);
   return (
-    <header className="flex w-full items-center justify-between border-b-2 border-gray-200 bg-poseidon text-white p-2">
-      <nav className="flex w-full items-center justify-between">
-        <div className="flex items-center rounded-full bg-gray-800 w-10 h-10 p-2 space-x-4">
-          <span>{userName }</span>
+    <div className="flex w-full items-center justify-between border-b-2 border-gray-200 bg-poseidon text-white p-2">
+      <div className="flex w-full items-center justify-between">
+        
+        <Avatar className="w-10 h-10 rounded-full bg-white text-gray-800 items-center justify-center flex">
+          <AvatarFallback>{userName.charAt(0)}</AvatarFallback>
+        </Avatar>
+        <div className="cursor-pointer flex items-center rounded-full bg-gray-50 w-10 h-10 p-2 space-x-4">
+          <LogOutIcon color="gray" onClick={handleLogout} />
         </div>
-        <div className="flex items-center rounded-full bg-gray-800 w-10 h-10 p-2 space-x-4">
-          <span onClick={handleLogout}>Salir</span>
-        </div>
-      </nav>
-    </header>
+      </div>
+    </div>
   );
 };
 
