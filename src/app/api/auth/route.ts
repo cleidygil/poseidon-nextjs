@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     }
     // 1. Buscar el usuario en la base de datos
     const [user] = await sql`
-      SELECT id, email, password_hash
+      SELECT id, email, username, role, password_hash
       FROM users
       WHERE email = ${email}
     `;
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     // 4. Si la contraseña es correcta, el login es exitoso
     return new Response(JSON.stringify({
       message: 'Inicio de sesión exitoso.',
-      user: { id: user.id, email: user.email, username: user.username }, 
+      user: { id: user.id, username: user.username, email: user.email, role: user.role },
       token: bcrypt.genSaltSync() // Genera un token simulado
     }), { status: 200 });
 

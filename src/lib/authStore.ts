@@ -6,19 +6,19 @@
 // El estado incluye el token de autenticación, información del usuario
 // y un flag para saber si el usuario está autenticado.
 
-import { User } from "@/types";
+import { Login, User } from "@/types";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 interface AuthStoreActions {
-    login: (token: string, user: User) => void;
+    login: (token: string, user: Login) => void;
     logout: () => void;
     reset: () => void;
 }
 
 interface AuthStoreState {
     token: string | null;
-    user: User | null;
+    user: Login | null;
     isAuthenticated: boolean;
 }
 
@@ -34,7 +34,7 @@ export const useAuthStore = create<AuthState>()(
     persist<AuthState>(
         (set) => ({
             ...initialState,
-            login: (token: string, user: User) => set({ token, user, isAuthenticated: true }),
+            login: (token: string, user: Login) => set({ token, user, isAuthenticated: true }),
             logout: () => set({ ...initialState }),
             reset: () => set({ ...initialState })
         }),

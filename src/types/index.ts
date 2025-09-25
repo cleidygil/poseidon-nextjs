@@ -12,6 +12,11 @@ export interface User {
   phone: string;
   createdAt: Date;
 }
+export interface Login {
+  id: string;
+  username: string;
+  email: string;
+}
 export interface Reminder {
   id: string;
   title: string;

@@ -4,7 +4,7 @@ import { Calendar } from '@/components/calendar/calendar'
 import { ClientList } from '@/components/clients/client-list'
 import { StatsCards } from '@/components/dashboard/stats-cards'
 
-export default function DashboardPage() {
+const DashboardPage = () => {
   return (
     <div className="space-y-6">
       <div>
@@ -25,3 +25,4 @@ export default function DashboardPage() {
     </div>
   )
 }
+export default DashboardPage

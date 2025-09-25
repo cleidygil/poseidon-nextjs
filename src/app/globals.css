@@ -63,4 +63,9 @@ button {
     background-color: #ccc;
     cursor: not-allowed;
   }
+
+}
+
+.bg-poseidon {
+  background-color: #2F98BC;
 }

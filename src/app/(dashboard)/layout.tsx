@@ -1,5 +1,6 @@
-import { Sidebar } from '@/components/layout/sidebar'
-import { Header } from '@/components/layout/header'
+import Header from "@/components/layout/header"
+import Sidebar from "@/components/layout/sidebar"
+
 
 export default function DashboardLayout({
   children,
@@ -8,9 +9,9 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="flex h-screen bg-background">
-      {/* <Sidebar /> */}
+      {/* <Sidebar items={['Item 1', 'Item 2', 'Item 3']} /> */}
       <div className="flex-1 flex flex-col">
-        {/* <Header /> */}
+        <Header />
         <main className="flex-1 overflow-auto p-6">
           {children}
         </main>
