@@ -10,9 +10,9 @@ if (!dbUrl) {
 }
 const sql = neon(dbUrl);
 // PUT para actualizar un Usuario
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
+export async function PUT(request: Request, { params }: { params:unknown }) {
   try {
-    const id = params.id;
+    const id = (params as { id: string }).id;
     const body = await request.json();
     const { username, password_hash, email } = body;
 
