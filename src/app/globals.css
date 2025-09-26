@@ -87,6 +87,9 @@ button {
 .bg-poseidon {
   background-color: #2F98BC;
 }
+.text-poseidon {
+  color: #2F98BC;
+}
 
 :root {
   --radius: 0.625rem;

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/auth-context";
-import ErrorFallback from "@/components/ui/ErrorFallback";
-import { ErrorBoundary } from "next/dist/client/components/error-boundary";
 import { ModeToggle } from "@/components/layout/theme";
 import { ThemeProvider } from "@/context/theme-context";
 
