@@ -1,20 +1,108 @@
-import { NextPage } from 'next'
+"use client";
+import { NextPage } from "next";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+} from "../ui/sidebar";
+import { SidebarGroupLabel, SidebarGroupContent } from "../ui/sidebar";
+import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "../ui/sidebar";
+import { useAuth } from "@/context/auth-context";
+import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import {
+  Award,
+  Calendar,
+  DollarSign,
+  Home,
+  Inbox,
+  LogOut,
+  Search,
+  Settings,
+  User,
+  UsersRound,
+} from "lucide-react";
+import React from "react";
 
-interface Props {
-    // Aquí puedes definir las props que necesita tu Sidebar
-    items: string[];
+// Mapeo de strings a componentes de iconos
+const iconMap = {
+  "users-round": UsersRound,
+  settings: Settings,
+  tariffs: Award,
+  rates: DollarSign,
+} as const;
+
+export interface SidebarItem {
+  title: string;
+  url: string;
+  icon: keyof typeof iconMap;
 }
 
-const Sidebar: NextPage<Props> = ({ items }) => {
+ interface SidebarLayoutProps {
+  items: SidebarItem[];
+}
+// Menu items.
+
+const SidebarLayout: NextPage<SidebarLayoutProps> = ({ items }) => {
+  const { user, logout } = useAuth();
+  const [userName, setUserName] = useState<string>("Usuario");
+  const router = useRouter();
+  const handleLogout = () => {
+    logout();
+    router.replace("/login");
+  };
+  useEffect(() => {
+    if (user) {
+      setUserName(user.username || "Usuario");
+    }
+  }, [user]);
   return (
-    <div className="sidebar">
-      <ul>
-        {items.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
-      </ul>
-    </div>
+    <Sidebar>
+      <SidebarHeader className="flex items-center space-x-2 mt-4">
+        <span>{userName}</span>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {items.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild>
+                    <a href={item.url}>
+                      {React.createElement(iconMap[item.icon])}
+                      <span>{item.title}</span>
+                    </a>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter className="mb-4">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <a href="/profile">
+                <User />
+                <span>Perfil</span>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <a onClick={handleLogout}>
+                <LogOut />
+                <span>Cerrar sesión</span>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
   );
-}
+};
 
-export default Sidebar
+export default SidebarLayout;
