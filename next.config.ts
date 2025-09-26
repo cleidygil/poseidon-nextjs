@@ -2,12 +2,23 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   experimental: {
-    // appDir: true,
-  },
-  images: {
-    domains: [],
-  },
-  // Configuración para alias (opcional, ya está en tsconfig)
-};
+    turbo: {
+      rules: {
+        '*.svg': {
+          loaders: ['@svgr/webpack'],
+          as: '*.js',
+        },
+      },
+    }
+      // appDir: true,
+    },
+    images: {
+      domains: [],
+    },
+    webpack: (config) => {
+      return config;
+    },
+    // Configuración para alias (opcional, ya está en tsconfig)
+  };
 
-export default nextConfig;
+  export default nextConfig;

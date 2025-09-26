@@ -5,7 +5,18 @@ export interface Client {
   phone: string;
   createdAt: Date;
 }
-
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  createdAt: Date;
+}
+export interface Login {
+  id: string;
+  username: string;
+  email: string;
+}
 export interface Reminder {
   id: string;
   title: string;
