@@ -1,6 +1,6 @@
 // lib/authService.js
 
-export async function AuthServices(body:any) {
+export async function AuthServices(body:unknown) {
   try {
     const response = await fetch('/api/auth', {
       method: 'POST',
@@ -17,11 +17,11 @@ export async function AuthServices(body:any) {
     // Aquí manejas el token JWT. Por ahora, solo devolvemos los datos.
     return { success: true, user: data.user, token: data.token };
 
-  } catch (error) {
-    return { success: false, message: error.message };
+  } catch (error:unknown) {
+    return { success: false, message: (error as Error).message };
   }
 }
-export async function RegisterServices(body:any) {
+export async function RegisterServices(body:unknown) {
   try {
     const response = await fetch('/api/users', {
       method: 'POST',
@@ -35,8 +35,7 @@ export async function RegisterServices(body:any) {
       throw new Error(data.message || 'Error al registrar usuario.');
     }
     return { success: true, message: data.message };
-
-  } catch (error) {
-    return { success: false, message: error.message };
+  } catch (error:unknown) {
+    return { success: false, message: (error as Error).message };
   }
 }
