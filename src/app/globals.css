@@ -90,6 +90,15 @@ button {
 .text-poseidon {
   color: #2F98BC;
 }
+.bg-poseidon-primary {
+  background-color: #2FBC99;
+}
+.bg-poseidon-secondary {
+  background-color: #BC522F;
+}
+.bg-poseidon-other {
+  background-color: #2F52BC;
+}
 
 :root {
   --radius: 0.625rem;

@@ -40,12 +40,13 @@ export interface SidebarItem {
   icon: keyof typeof iconMap;
 }
 
- interface SidebarLayoutProps {
+interface SidebarLayoutProps {
   items: SidebarItem[];
+  openMobile: boolean;
 }
 // Menu items.
 
-const SidebarLayout: NextPage<SidebarLayoutProps> = ({ items }) => {
+const SidebarLayout: NextPage<SidebarLayoutProps> = ({ items, openMobile }) => {
   const { user, logout } = useAuth();
   const [userName, setUserName] = useState<string>("Usuario");
   const router = useRouter();
@@ -59,9 +60,9 @@ const SidebarLayout: NextPage<SidebarLayoutProps> = ({ items }) => {
     }
   }, [user]);
   return (
-    <Sidebar>
+    <Sidebar variant="sidebar">
       <SidebarHeader className="flex items-center space-x-2 mt-4">
-        <span>{userName}</span>
+        <span className="text-lg font-medium">{userName}</span>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -72,7 +73,7 @@ const SidebarLayout: NextPage<SidebarLayoutProps> = ({ items }) => {
                   <SidebarMenuButton asChild>
                     <a href={item.url}>
                       {React.createElement(iconMap[item.icon])}
-                      <span>{item.title}</span>
+                      <span className="ml-2 text-lg font-light">{item.title}</span>
                     </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
