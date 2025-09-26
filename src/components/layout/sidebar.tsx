@@ -5,21 +5,18 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupLabel,
   SidebarHeader,
 } from "../ui/sidebar";
-import { SidebarGroupLabel, SidebarGroupContent } from "../ui/sidebar";
+import {  SidebarGroupContent } from "../ui/sidebar";
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "../ui/sidebar";
 import { useAuth } from "@/context/auth-context";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import {
   Award,
-  Calendar,
   DollarSign,
-  Home,
-  Inbox,
   LogOut,
-  Search,
   Settings,
   User,
   UsersRound,
@@ -61,11 +58,12 @@ const SidebarLayout: NextPage<SidebarLayoutProps> = ({ items, openMobile }) => {
   }, [user]);
   return (
     <Sidebar variant="sidebar">
-      <SidebarHeader className="flex items-center space-x-2 mt-4">
-        <span className="text-lg font-medium">{userName}</span>
+      <SidebarHeader>
+        <span className="flex items-center text-gray-700 dark:text-gray-100 pt-2"><User className="mr-2 w-6 h-6"/> {userName}</span>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
+          <SidebarGroupLabel>Opciones</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
@@ -73,7 +71,7 @@ const SidebarLayout: NextPage<SidebarLayoutProps> = ({ items, openMobile }) => {
                   <SidebarMenuButton asChild>
                     <a href={item.url}>
                       {React.createElement(iconMap[item.icon])}
-                      <span className="ml-2 text-lg font-light">{item.title}</span>
+                      <span className="ml-2 text-lg">{item.title}</span>
                     </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

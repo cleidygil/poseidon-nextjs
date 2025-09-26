@@ -5,6 +5,9 @@ import { useAuthStore } from "@/lib/authStore";
 import { AuthServices, RegisterServices } from "@/services/authServices";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "../ui/button";
+import { Alert, AlertTitle } from "../ui/alert";
+import { AlertCircle } from "lucide-react";
 
 export default function FormRegister() {
   const router = useRouter();
@@ -52,7 +55,7 @@ export default function FormRegister() {
   };
 
   return (
-    <div className="w-full max-w-sm p-4 my-4">
+    <div className="w-full max-w-md p-4 my-4">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <label
@@ -113,11 +116,23 @@ export default function FormRegister() {
             placeholder="Confirme su contraseña"
           />
         </div>
-        <button type="submit" disabled={loading}>
-          {loading ? "Cargando..." : "Registrarse"}
-        </button>
+       <Button type="submit" className="w-full btn-poseidon" disabled={loading}>
+            {loading ? (
+              <>
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                Cargando...
+              </>
+            ) : (
+              "Registrarse"
+            )}
+          </Button>
+          {message && (
+            <Alert className="my-4  item-center">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>{message}</AlertTitle>
+            </Alert>
+          )}
       </form>
-      {message && <p>{message}</p>}
     </div>
   );
 }

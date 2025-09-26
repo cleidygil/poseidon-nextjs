@@ -17,7 +17,7 @@ export default function RegisterPage() {
       <div className="mt-2 border-t border-gray-300 pt-4 text-center">
         <p>
           ¿Ya tienes una cuenta?{" "}
-          <a href="/login" className="text-blue-500">
+          <a href="/login" className="text-poseidon hover:underline">
             Inicia sesión
           </a>
         </p>

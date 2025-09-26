@@ -31,7 +31,7 @@ export default function LoginPage() {
       <FormAuth />
       <p className="mt-4">
         ¿No tienes una cuenta?{" "}
-        <a href="/register" className="text-blue-500 hover:underline">
+        <a href="/register" className="text-poseidon hover:underline">
           Regístrate aquí
         </a>
       </p>

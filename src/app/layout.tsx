@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/context/auth-context";
 import { ModeToggle } from "@/components/layout/theme";
 import { ThemeProvider } from "@/context/theme-context";
+import { Toaster } from "sonner";
 
 const inter = Inter({ subsets: ["latin"] });
 const date = new Date().getFullYear();
@@ -32,6 +33,7 @@ export default function RootLayout({
             </div>
             {/* <ErrorBoundary fallback={<ErrorFallback />}>{children}</ErrorBoundary> */}
             {children}
+            <Toaster position="top-center" richColors />
           </AuthProvider>
         </ThemeProvider>
         <footer className=" absolute bottom-0 left-0 right-0 text-center p-2 mt-2 bg-gray-50">
