@@ -6,7 +6,7 @@ const ClientListApp = () => {
   return (
    <div className=" my-4 border-gray-200">
       <ul className="space-y-2">
-        <li className="flex justify-between p-2 border rounded-md hover:bg-gray-50 cursor-pointer items-center">
+        <li className="flex justify-between p-2 border rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer items-center">
           <div>
             <p className="font-medium">Juan Pérez</p>
             <p className="text-sm text-gray-500">juan@example.com</p>
@@ -16,7 +16,7 @@ const ClientListApp = () => {
             <ActionsClients />
           </div>
         </li>
-        <li className="flex justify-between p-2 border rounded-md hover:bg-gray-50 cursor-pointer items-center">
+        <li className="flex justify-between p-2 border rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer items-center">
           <div>
             <p className="font-medium">María Gómez</p>
             <p className="text-sm text-gray-500">maria@example.com</p>
@@ -25,7 +25,7 @@ const ClientListApp = () => {
             <Badge className="bg-green-500 text-white">General</Badge>
           </div>
         </li>
-        <li className="flex justify-between p-2 border rounded-md hover:bg-gray-50 cursor-pointer items-center">
+        <li className="flex justify-between p-2 border rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer items-center">
           <div>
             <p className="font-medium">Carlos López</p>
             <p className="text-sm text-gray-500">carlos@example.com</p>

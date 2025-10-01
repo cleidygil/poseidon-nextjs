@@ -10,7 +10,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript", "next"),
+  ...compat.extends("next/core-web-vitals", "next/typescript", "eslint:recommended", "prettier"),
   {
     rules: {
       'react/no-unescaped-entities': 'off',

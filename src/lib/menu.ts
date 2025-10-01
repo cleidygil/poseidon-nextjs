@@ -1,6 +1,6 @@
-import { SidebarItem } from "@/components/layout/sidebar";
+import { SidebarItem } from "@/components/layout/menu";
 
-const items: SidebarItem[] = [
+export const items: SidebarItem[] = [
 	{
 		title: "Clientes",
 		url: "/clients",
@@ -23,4 +23,15 @@ const items: SidebarItem[] = [
 	},
 ];
 
-export default items;
+export const menuFooter: SidebarItem[] = [
+	{
+		title: "Perfil",
+		url: "/profile",
+		icon: "profile",
+	},
+	{
+		title: "Cerrar sesión",
+		url: "/login",
+		icon: "logout",
+	},
+]

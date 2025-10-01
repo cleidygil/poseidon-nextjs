@@ -7,101 +7,72 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarTrigger,
 } from "../ui/sidebar";
-import {  SidebarGroupContent } from "../ui/sidebar";
+import { SidebarGroupContent } from "../ui/sidebar";
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "../ui/sidebar";
 import { useAuth } from "@/context/auth-context";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-import {
-  Award,
-  DollarSign,
-  LogOut,
-  Settings,
-  User,
-  UsersRound,
-} from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import React from "react";
+import {items, menuFooter} from "@/lib/menu";
+import MenuItems from "./menu";
+import { Separator } from "../ui/separator";
+import Link from "next/link";
+import clsx from "clsx";
 
 // Mapeo de strings a componentes de iconos
-const iconMap = {
-  "users-round": UsersRound,
-  settings: Settings,
-  tariffs: Award,
-  rates: DollarSign,
-} as const;
-
-export interface SidebarItem {
-  title: string;
-  url: string;
-  icon: keyof typeof iconMap;
 }
+const SidebarLayout: NextPage = () => {
+  const date = new Date().getFullYear();
 
-interface SidebarLayoutProps {
-  items: SidebarItem[];
-  openMobile: boolean;
-}
-// Menu items.
-
-const SidebarLayout: NextPage<SidebarLayoutProps> = ({ items, openMobile }) => {
   const { user, logout } = useAuth();
   const [userName, setUserName] = useState<string>("Usuario");
   const router = useRouter();
+
   const handleLogout = () => {
     logout();
     router.replace("/login");
   };
   useEffect(() => {
     if (user) {
-      setUserName(user.username || "Usuario");
+      setUserName(user.username);
     }
   }, [user]);
   return (
-    <Sidebar variant="sidebar">
-      <SidebarHeader>
-        <span className="flex items-center text-gray-700 dark:text-gray-100 pt-2"><User className="mr-2 w-6 h-6"/> {userName}</span>
+    <Sidebar className="h-screen sticky top-0 left-0 z-50 w-64 overflow-y-auto bg-white border-r dark:bg-gray-900 dark:border-gray-700 hidden md:block">
+      <SidebarHeader className="flex">
+        <Link
+          href="/"
+          className={clsx(
+            "flex items-center p-2.5 text-lg font-medium rounded-md transition-colors text-gray-600"
+            // Estilo para el link activo (verde sólido)
+          )}
+        >
+          <User className="ml-3" />
+          <span>{userName}</span>
+        </Link>
+        <Separator />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Opciones</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <a href={item.url}>
-                      {React.createElement(iconMap[item.icon])}
-                      <span className="ml-2 text-lg">{item.title}</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              <MenuItems items={items} />
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="mb-4">
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <a href="/profile">
-                <User />
-                <span>Perfil</span>
-              </a>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <a onClick={handleLogout}>
-                <LogOut />
-                <span>Cerrar sesión</span>
-              </a>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+        <MenuItems items={menuFooter}/>
         </SidebarMenu>
+        <span className="text-xs md:text-sm text-gray-500">
+          © {date} Poseidon App V.1.0.1
+        </span>
       </SidebarFooter>
     </Sidebar>
   );
 };
-
 export default SidebarLayout;

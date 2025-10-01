@@ -19,7 +19,7 @@ export function middleware(request: NextRequest) {
 
     // Si ya hay un token y está en una ruta pública, redirigir al home
     if (token && isPublicRoute && request.nextUrl.pathname !== '/') {
-        return NextResponse.redirect(new URL('/home', request.url));
+        return NextResponse.redirect(new URL('/', request.url));
     }
 }
 

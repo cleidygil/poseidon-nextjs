@@ -14,12 +14,9 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const { token, logout: authLogout, user, isAuthenticated } = useAuthStore();
+  const { token, logout, user, isAuthenticated } = useAuthStore();
   // wrapper que limpia todos los stores
-  const logout = () => {
-    authLogout();
-  };
-
+  
   const contextValue = useMemo(
     () => ({
       token,
