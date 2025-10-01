@@ -23,7 +23,6 @@ import Link from "next/link";
 import clsx from "clsx";
 
 // Mapeo de strings a componentes de iconos
-}
 const SidebarLayout: NextPage = () => {
   const date = new Date().getFullYear();
 

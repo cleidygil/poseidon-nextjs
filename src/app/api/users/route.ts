@@ -22,12 +22,12 @@ export async function GET(request: Request) {
             status: 200,
             headers: { 'Content-Type': 'application/json' },
         });
-    } catch (error) {
+    }catch (error:unknown) {
         // Maneja cualquier error y envía una respuesta de error
         console.error('Error al obtener usuarios:', error);
         return new Response(JSON.stringify({
             message: 'Error al obtener los usuarios.',
-            error: error.message
+            error:(error as Error).message 
         }), {
             status: 500,
             headers: { 'Content-Type': 'application/json' },
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
       RETURNING *;
     `;
         return new Response(JSON.stringify({success: true, message: 'Usuario creado exitosamente'}), { status: 201 });
-    } catch (error) {
-        return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+    } catch (error:unknown) {
+        return new Response(JSON.stringify({ error: (error as Error).message  }), { status: 500 });
     }
 }

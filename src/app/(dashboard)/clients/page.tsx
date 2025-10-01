@@ -1,6 +1,7 @@
 import ClientListApp from "@/components/clients/clientListApp";
 import SearchClients from "@/components/clients/searchClients";
 import { Button } from "@/components/ui/button";
+import Loading from "@/components/ui/Loading";
 import { PlusCircle, PlusIcon, Search, UsersIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -17,6 +18,7 @@ const ClientsPage = () => {
         <Link
           href="/clients/add"
           className="rounded-full bg-poseidon text-white p-2 fixed bottom-20 right-4"
+        
         >
           <PlusIcon className="h-8 w-8" />
         </Link>

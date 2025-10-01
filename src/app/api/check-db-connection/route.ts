@@ -3,6 +3,10 @@
 import { neon } from '@neondatabase/serverless';
 
 // Inicializa el cliente de Neon con la URL de tu base de datos desde las variables de entorno
+// Inicializa el cliente de Neon
+if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is not defined in the environment.');
+}
 const sql = neon(process.env.DATABASE_URL);
 
 // Una función asíncrona que responde a las peticiones GET
@@ -32,12 +36,12 @@ export async function GET(request: Request) {
       });
     }
 
-  } catch (error) {
+  } catch (error:unknown) {
     // Si hay un error, se capturará aquí y se enviará una respuesta con el error.
     console.error('Error al conectar con la base de datos:', error);
     return new Response(JSON.stringify({
       message: 'Error al conectar con la base de datos.',
-      error: error.message
+      error:(error as Error).message 
     }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },

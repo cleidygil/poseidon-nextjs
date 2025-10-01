@@ -10,14 +10,20 @@ if (!dbUrl) {
 }
 const sql = neon(dbUrl);
 // PUT para actualizar un Usuario
-export async function PUT(request: Request, { params }: { params:unknown }) {
+interface RouteContext {
+  params: Promise<{
+    id: string;
+  }>;
+}
+export async function PUT(
+  request: Request, context: RouteContext) {
   try {
-    const id = (params as { id: string }).id;
+    const { id} = await context.params
     const body = await request.json();
     const { username, password_hash, email } = body;
 
     const result = await sql`
-      UPDATE clients
+      UPDATE users
       SET
         username = ${username},
         password_hash = ${password_hash},
@@ -38,9 +44,10 @@ export async function PUT(request: Request, { params }: { params:unknown }) {
 }
 
 // DELETE para eliminar un usuario
-export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(
+  request: Request, context: RouteContext) {
   try {
-    const id = params.id;
+    const { id} = await context.params
     const result = await sql`
       DELETE FROM users WHERE id = ${id} RETURNING id;
     `;

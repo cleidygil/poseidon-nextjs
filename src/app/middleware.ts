@@ -3,7 +3,7 @@ import { useAuth } from '@/context/auth-context';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
     // Aquí puedes implementar la lógica para verificar si el usuario está autenticado
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const { token } = useAuth();
