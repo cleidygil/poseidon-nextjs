@@ -1,8 +1,8 @@
 // app/login/page.jsx
 "use client";
 
-import { useAuthStore } from "@/lib/authStore";
-import { AuthServices, RegisterServices } from "@/services/authServices";
+import { useAuthStore } from "@/lib/stores/authStore";
+import { AuthServices, RegisterServices } from "@/lib/services/authServices";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "../ui/button";

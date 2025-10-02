@@ -1,6 +1,6 @@
 "use client";
 
-import { useAuthStore } from "@/lib/authStore";
+import { useAuthStore } from "@/lib/stores/authStore";
 import { Login } from "@/types";
 import { createContext, useContext, useMemo } from "react";
 
