@@ -5,8 +5,9 @@ import fs from 'fs/promises';
 import path from 'path';
 import * as dotenv from 'dotenv'; // Importa dotenv de forma explícita
 dotenv.config({ path: path.resolve(__dirname, '../../.env.local') });
-console.log("DATABASE_URL cargada:", !!process.env.DATABASE_URL);
-
+if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is not defined in the environment.');
+}
 const sql = neon(process.env.DATABASE_URL);
 
 async function runMigration() {

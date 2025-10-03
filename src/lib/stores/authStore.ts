@@ -35,7 +35,9 @@ export const useAuthStore = create<AuthState>()(
         (set) => ({
             ...initialState,
             login: (token: string, user: Login) => set({ token, user, isAuthenticated: true }),
-            logout: () => set({ ...initialState }),
+            logout: () => set({   token: null,
+    user: null,
+    isAuthenticated: false }),
             reset: () => set({ ...initialState })
         }),
         {

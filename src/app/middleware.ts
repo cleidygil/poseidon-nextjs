@@ -1,13 +1,11 @@
 // middleware.ts
 import { useAuth } from '@/context/auth-context';
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { NextResponse, NextRequest } from 'next/server';
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
     // Aquí puedes implementar la lógica para verificar si el usuario está autenticado
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const { token } = useAuth();
-    console.log('Middleware token:', token);
     // Rutas que no requieren autenticación (públicas)
     const publicRoutes = ['/login', '/register'];
     const isPublicRoute = publicRoutes.some(route => request.nextUrl.pathname.startsWith(route));
@@ -19,7 +17,7 @@ export function middleware(request: NextRequest) {
 
     // Si ya hay un token y está en una ruta pública, redirigir al home
     if (token && isPublicRoute && request.nextUrl.pathname !== '/') {
-        return NextResponse.redirect(new URL('/home', request.url));
+        return NextResponse.redirect(new URL('/', request.url));
     }
 }
 

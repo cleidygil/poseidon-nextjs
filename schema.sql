@@ -1,19 +1,4 @@
 -- schema.sql
-
--- Tabla para usuarios
-CREATE TABLE IF NOT EXISTS users (
-    id SERIAL PRIMARY KEY,
-    username VARCHAR(50) UNIQUE NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
-    email VARCHAR(100) UNIQUE NOT NULL,
-    role VARCHAR(50) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- Removido ON UPDATE
-);
-
-INSERT INTO users (username, password_hash, email, role) VALUES
-('admin', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36c6f6H8yF5aH8r9qZ4h5eW', 'admin@example.com', 'admin123'),
-('Alcides Gonzalez', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36c6f6H8yF5aH8r9qZ4h5eW', 'alcides@example.com', 'alcides123');
 -- Tabla para roles
 CREATE TABLE IF NOT EXISTS roles (
     id SERIAL PRIMARY KEY,
@@ -22,6 +7,24 @@ CREATE TABLE IF NOT EXISTS roles (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- Removido ON UPDATE
 );
+INSERT INTO roles (id, role_name, description) VALUES
+(1, 'Administradores', 'Usuario con todos los permisos'),
+(2, 'Usuarios', 'Usuario limitado')
+
+-- Tabla para usuarios
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    role INTEGER NOT NULL REFERENCES roles(id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- Removido ON UPDATE
+);
+
+INSERT INTO users (username, password_hash, email, role) VALUES
+('admin', '$2b$10$xF.PHLGhwvt1xyW78KF8uuHZ4nH0noVF/khgb0w8xnY3S9LEX1uU2', 'admin@example.com', 1),
+('Alcides Gonzalez', '$2a$12$lO/fsa03nWNmPpNynxsqbOyx6EnuX97uNNAn74nBYhFmS6d0Zax5m', 'alcides@example.com', 1);
 
 -- Tabla para estados en general
 CREATE TABLE IF NOT EXISTS status (
@@ -32,6 +35,15 @@ CREATE TABLE IF NOT EXISTS status (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- Removido ON UPDATE
 );
 
+INSERT INTO status ( id, status_name, descripcion) VALUES
+(1, 'ACTIVO', 'ACTIVO'),
+(2, 'INACTIVO', 'INACTIVO'),
+(3, 'RETIRADO', 'RETIRADO'),
+(4, 'MOROSO', 'MOROSO'),
+(5, 'NO PAGO', 'NO PAGO'),
+(6, 'ABONO', 'ABONO'),
+(7, 'PAGADO', 'PAGADO'),
+
 -- Tabla para metodos de pago
 CREATE TABLE IF NOT EXISTS payment_methods (
     id SERIAL PRIMARY KEY,
@@ -40,7 +52,10 @@ CREATE TABLE IF NOT EXISTS payment_methods (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- Removido ON UPDATE
 );
-
+INSERT INTO payment_methods (id, method_name, description) VALUES
+(1, 'BOLIVARES', 'BOLIVARES'),
+(2, 'PAGO MOVIL', 'PAGO MOVIL'),
+(3, 'DIVISAS', 'DIVISAS'),
 -- Tabla para tarifas
 CREATE TABLE IF NOT EXISTS tariff (
     id SERIAL PRIMARY KEY,
@@ -51,6 +66,8 @@ CREATE TABLE IF NOT EXISTS tariff (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+INSERT INTO tariff (id, name, cost, description, status_id)
+VALUES (3, 'Tarifa Básica', 2.00, 'Tarifa para clientes principales', 1);
 
 -- Tabla para tasas bancarias
 CREATE TABLE IF NOT EXISTS rates_bank (
@@ -68,13 +85,13 @@ CREATE TABLE IF NOT EXISTS clients (
     name VARCHAR(255) NOT NULL,
     phone VARCHAR(20),
     address TEXT,
-    status_id INTEGER NOT NULL REFERENCES status (id),
     client_type VARCHAR(50) NOT NULL CHECK (client_type IN ('Principal', 'Secundario')),
     days_service VARCHAR(100) NOT NULL, -- Se cambió a VARCHAR para permitir múltiples días (ej: 'L,M,V')
-    tariff_id INTEGER NOT NULL REFERENCES tariff (id), -- Se corrigió la referencia a la tabla 'tariff'
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     user_id INTEGER NOT NULL REFERENCES users (id)
+    status_id INTEGER NOT NULL REFERENCES status (id),
+    tariff_id INTEGER NOT NULL REFERENCES tariff (id), -- Se corrigió la referencia a la tabla 'tariff'
 );
 
 -- Tabla para facturas

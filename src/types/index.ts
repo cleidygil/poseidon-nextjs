@@ -1,9 +1,15 @@
 export interface Client {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  createdAt: Date;
+  id: number | string
+  name: string
+  phone: string
+  address: string
+  status_id: number
+  client_type: string
+  days_service: string
+  tariff_id: number
+  created_at: string
+  updated_at: string
+  user_id: number
 }
 export interface User {
   id: string;

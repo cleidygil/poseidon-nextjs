@@ -6,16 +6,17 @@ import { useEffect } from "react";
 
 
 const Page = () => {
-  const { isAuthenticated } = useAuth();
+  const { token,isAuthenticated } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
  // No redirigir hasta que el estado de autenticación esté definido.
     if (typeof isAuthenticated === 'undefined') {
+      router.replace('/not-found')
       return; // Esperar a que el estado se resuelva
     }
 
-    if (isAuthenticated) {
+    if (isAuthenticated && token !=null) {
       router.replace('/home');
     } else {
       router.replace('/login');
