@@ -43,9 +43,9 @@ const SidebarLayout: NextPage = () => {
     <Sidebar className="h-screen sticky top-0 left-0 z-50 w-64 overflow-y-auto bg-white border-r dark:bg-gray-900 dark:border-gray-700 hidden md:block">
       <SidebarHeader className="flex">
         <Link
-          href="/"
+          href="/home"
           className={clsx(
-            "flex items-center p-2.5 text-lg font-medium rounded-md transition-colors text-gray-600"
+            "flex items-center p-2.5 text-lg font-medium rounded-md transition-colors text-gray-600 dark:text-gray-300"
             // Estilo para el link activo (verde sólido)
           )}
         >

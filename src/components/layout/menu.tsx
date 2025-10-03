@@ -60,7 +60,7 @@ const MenuItems: NextPage<SidebarLayoutProps> = ({ items }) => {
                 "bg-cyan-600  text-gray-100 font-medium ": isActiveRoute(
                   item.url
                 ),
-                " text-gray-600": !isActiveRoute(item.url),
+                " text-gray-600 dark:text-gray-300": !isActiveRoute(item.url),
               }
             )}
           >

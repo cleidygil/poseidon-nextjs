@@ -1,6 +1,6 @@
 "use client";
 import ClientListApp from "@/components/clients/clientListApp";
-import SearchClients from "@/components/clients/searchClients";
+import SearchClients from "@/components/layout/search";
 import { fetchAllClientss } from "@/lib/services/clients/clientsServices";
 import { useStore } from "@/lib/stores/store";
 import { PlusIcon, Search, UsersIcon } from "lucide-react";

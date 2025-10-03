@@ -4,10 +4,10 @@ import { Input } from "../ui/input";
 interface Props{
   handleSearch: ()=>void
 }
-const SearchClients = ({handleSearch}:Props) => {
+const SearchComponents = ({handleSearch}:Props) => {
   return (
     <div className="flex w-full items-center gap-2">
-      <Input type="search" placeholder="Buscar clientes..." />
+      <Input type="search" placeholder="Buscar..." />
       <Button type="submit" size="icon" className="btn-poseidon" onClick={handleSearch}>
         <Search />
       </Button>
@@ -15,4 +15,4 @@ const SearchClients = ({handleSearch}:Props) => {
   );
 };
 
-export default SearchClients;
+export default SearchComponents;

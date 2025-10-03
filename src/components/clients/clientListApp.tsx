@@ -15,7 +15,7 @@ const ClientListApp = ({ items, loading }: Props) => {
         {loading && (
           <div className="flex items-center space-x-4">
             <div className="space-y-2">
-              <Skeleton className="h-4 w-[400px]" />
+              <Skeleton className="h-4 w-[300px]" />
               <Skeleton className="h-4 w-[250px]" />
             </div>
           </div>
@@ -23,9 +23,8 @@ const ClientListApp = ({ items, loading }: Props) => {
         {items.length > 0 && !loading ? (
           items.map((client, key) => {
             return (
-              <React.Fragment>
+              <div key={key}>
                 <li
-                  key={key}
                   className="flex justify-between p-2 border rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer items-center"
                 >
                   <div>
@@ -39,7 +38,7 @@ const ClientListApp = ({ items, loading }: Props) => {
                     <ActionsClients />
                   </div>
                 </li>
-              </React.Fragment>
+              </div>
             );
           })
         ) : (
