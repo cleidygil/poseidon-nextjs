@@ -58,3 +58,17 @@ export interface InvoiceItem {
   quantity: number;
   price: number;
 }
+
+export interface Tariff {
+  id: number | string;
+  name: number;
+  cost: number;
+  description: string
+  status_id: string
+}
+
+export interface Days{
+  id: string,
+  name: string,
+  acronym: string
+}

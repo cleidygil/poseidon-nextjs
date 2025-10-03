@@ -1,6 +1,6 @@
 "use client";
 
-import { FunctionComponent } from "react";
+import { FunctionComponent, useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -13,26 +13,33 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
+import { useStore } from "@/lib/stores/store";
+import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
+import { Days } from "@/types";
+import { daysItems } from "@/lib/days";
+import { formSchemaClient } from "@/lib/schemas/ClientSchema";
 
-const formShemaClient = z.object({
-  name: z.string(),
-  phone: z.string().max(11,{ message: 'Máximo 11 digítos'} )
-});
 interface FormClientProps {
   data?: Partial<unknown>;
 }
 
 const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
-  const form = useForm<z.infer<typeof formShemaClient>>({
-    resolver: zodResolver(formShemaClient),
-    defaultValues: {
-      name: "",
-      phone: "",
-    },
+  const [days, setDays] = useState<Days[]>(daysItems);
+  const { tariffs, setTariff } = useStore();
+  const form = useForm<z.infer<typeof formSchemaClient>>({
+    resolver: zodResolver(formSchemaClient),
   });
-  const onSubmit = (values: z.infer<typeof formShemaClient>) => {
+  const getTariff = () => {};
+  const onSubmit = (values: z.infer<typeof formSchemaClient>) => {
     console.log(values);
   };
   return (
@@ -51,7 +58,7 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
             </FormItem>
           )}
         ></FormField>
-          <FormField
+        <FormField
           control={form.control}
           name="phone"
           render={({ field }) => (
@@ -64,8 +71,95 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
             </FormItem>
           )}
         ></FormField>
-        <Button type="submit" className="w-full btn-poseidon">
-          {" "}
+        <FormField
+          control={form.control}
+          name="address"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Dirección</FormLabel>
+              <FormControl>
+                <Input placeholder="Sector ..." {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        ></FormField>
+        <FormField
+          control={form.control}
+          name="client_type"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Tipo de Cliente (Manguera)</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Seleccione el tipo de Cliente" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="Principal">Principal</SelectItem>
+                  <SelectItem value="Secundario">Secundario</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        ></FormField>
+        <FormField
+          control={form.control}
+          name="tariff_id"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Tarifa</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Seleccione la tarifa" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {tariffs && tariffs.length > 0 ? (
+                    tariffs.map((tariff) => (
+                      <SelectItem key={tariff.id} value={tariff.id.toString()}>
+                        {tariff.name}
+                      </SelectItem>
+                    ))
+                  ) : (
+                    <SelectItem value="Secundario">Secundario</SelectItem>
+                  )}
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        ></FormField>
+        <FormField
+          control={form.control}
+          name="days_service"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Tarifa</FormLabel>
+              <ToggleGroup
+                variant="outline"
+                type="multiple"
+                onValueChange={field.onChange}
+                defaultValue={field.value}
+              >
+                {days.map((day) => (
+                  <ToggleGroupItem
+                    key={day.id}
+                    value={day.acronym}
+                    aria-label={day.name}
+                  >
+                    {day.acronym}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+              <FormMessage />
+            </FormItem>
+          )}
+        ></FormField>
+        <Button type="submit" className="py-2 w-full btn-poseidon">
           Guardar
         </Button>
       </form>
