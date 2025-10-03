@@ -17,7 +17,7 @@ export default function LoginPage() {
   }, [isAuthenticated, router]);
 
   return (
-    <div className="flex flex-col items-center justify-center bg-white p-4 min-h-screen w-full">
+    <div className="flex flex-col items-center justify-center p-4 min-h-screen w-full space-y-3">
       <div className="mb-4 rounded-full bg-gray-400 w-32 h-32 flex items-center justify-center">
         <Image
           src="/next.svg"

@@ -60,7 +60,7 @@ export default function FormRegister() {
         <div>
           <label
             htmlFor="username"
-            className="block mb-1 text-gray-700 text-sm"
+            className="block mb-1 text-sm"
           >
             Nombre de usuario:
           </label>
@@ -74,7 +74,7 @@ export default function FormRegister() {
           />
         </div>
         <div>
-          <label htmlFor="email" className="block mb-1 text-gray-700 text-sm">
+          <label htmlFor="email" className="block mb-1 text-sm">
             Correo electrónico:
           </label>
           <input
@@ -89,7 +89,7 @@ export default function FormRegister() {
         <div>
           <label
             htmlFor="password"
-            className="block mb-1 text-gray-700 text-sm"
+            className="block mb-1 text-sm"
           >
             Contraseña:
           </label>
@@ -104,7 +104,7 @@ export default function FormRegister() {
         <div>
           <label
             htmlFor="password"
-            className="block mb-1 text-gray-700 text-sm"
+            className="block mb-1 text-sm"
           >
             Confirmar Contraseña:
           </label>

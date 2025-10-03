@@ -3,13 +3,14 @@ import Image from "next/image";
 
 export default function RegisterPage() {
   return (
-    <div className="flex flex-col items-center justify-center bg-white p-4 min-h-screen w-full">
-      <div className="flex items-center mb-4">
+    <div className="flex flex-col items-center justify-center p-4 min-h-screen w-full space-y-3">
+      <div className="mb-4 rounded-full bg-gray-400 w-32 h-32 flex items-center justify-center">
         <Image
           src="/next.svg"
-          alt="Logo de Poseidon"
+          alt="Logo"
           width={100}
           height={100}
+          className="p-2"
         />
       </div>
       <h1 className="text-xl font-semibold">Regístrate en Poseidon</h1>
