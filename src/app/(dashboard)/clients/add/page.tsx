@@ -1,4 +1,5 @@
 "use client";
+import FormClient from "@/components/clients/FormClient";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -23,6 +24,7 @@ const AddClientPage = () => {
         <h1>Registrar Cliente</h1>
       </div>
       {/* Add your form or other components here */}
+      <FormClient />
     </div>
   );
 };
