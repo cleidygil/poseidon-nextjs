@@ -14,8 +14,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
-import { AuthServices } from "@/services/authServices";
-import { useAuthStore } from "@/lib/authStore";
+import { AuthServices } from "@/lib/services/authServices";
+import { useAuthStore } from "@/lib/stores/authStore";
 
 export default function LoginForm() {
   const { login } = useAuthStore();

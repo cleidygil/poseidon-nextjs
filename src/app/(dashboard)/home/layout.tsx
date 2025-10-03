@@ -1,11 +1,7 @@
-import { NextPage } from "next";
-
-interface Props {
-  children: React.ReactNode;
-}
-
-const Layout: NextPage<Props> = ({ children }) => {
+const HomeLayout =({children}: {children: React.ReactNode}) => {
   return <div>{children} </div>;
 };
 
-export default Layout;
+export default HomeLayout;
+
+

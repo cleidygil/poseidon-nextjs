@@ -4,7 +4,7 @@ interface Props {
   children: React.ReactNode;
 }
 
-const Layout: NextPage<Props> = ({ children }) => {
+const RegisterLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-white">
       {children}
@@ -12,4 +12,4 @@ const Layout: NextPage<Props> = ({ children }) => {
   );
 };
 
-export default Layout;
+export default RegisterLayout;

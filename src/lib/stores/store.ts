@@ -43,7 +43,6 @@ export const useStore = create<AppState>((set, get) => ({
     const newClient: Client = {
       ...client,
       id: Math.random().toString(36).substr(2, 9),
-      createdAt: new Date()
     }
     set((state) => ({ clients: [...state.clients, newClient] }))
   },

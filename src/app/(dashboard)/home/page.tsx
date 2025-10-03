@@ -1,5 +1,4 @@
 'use client';
-import { Calendar } from "@/components/calendar/calendar";
 import ClientList from "@/components/clients/client-list";
 import StatsCards from "@/components/home/StatsCard";
 import { Button } from "@/components/ui/button";
