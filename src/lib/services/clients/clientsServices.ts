@@ -1,30 +1,71 @@
+import { ParamsClient } from "@/types/params";
+
 const API_BASE_URL = '/api/clients';
+const url = new URL(API_BASE_URL, process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000');
 
 // ----------------------------------------------------------------------
-// Función: GET - Obtener todos los clientes
+// Función: GET - Obtener todos los clientes y con Parametros
 // ----------------------------------------------------------------------
-export async function fetchAllClientss() {
+export async function fetchAllClientss(params?: ParamsClient) {
+  url.search = ''
+  if (params) {
+    if (params.search) {
+      url.searchParams.set('search', params.search);
+    }
+    if (params.status) {
+      url.searchParams.set('status', params.status);
+    }
+  }
+  // Convertimos la URL construida de nuevo a string para el fetch
+  const finalUrl = url.toString().replace(url.origin, ''); // Mantener solo la parte relativa (/api/clients?...)
   try {
-    const response = await fetch(API_BASE_URL, {
+    // 2. Usar la URL completa con los parámetros
+    const response = await fetch(finalUrl, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
       },
-      // Puedes agregar caché si es necesario, pero fetch por defecto hace esto
-      // cache: 'no-store', 
+      // 'no-store' puede ser útil para asegurar datos frescos
+      cache: 'no-store',
     });
 
+    // ... El resto del manejo de la respuesta es correcto
     if (!response.ok) {
-      // Si el backend devuelve un 4xx o 5xx, lanzamos un error
       const errorData = await response.json();
       throw new Error(errorData.message || `Error al obtener clientes: ${response.status}`);
     }
 
     const result = await response.json();
-    return result.data; // Devolvemos solo la data útil
-    
+    return result.data;
+
   } catch (error) {
     console.error("Error en la consulta de clientes:", error);
-    throw error; // Propagar el error para que el componente lo maneje
+    throw error;
+  }
+
+}
+// ----------------------------------------------------------------------
+// Función: POST - registrar clientes
+// ----------------------------------------------------------------------
+
+export async function postClients(body: unknown) {
+  try {
+    const response = await fetch('/api/clients', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Error al registrar usuario.');
+    }
+    return { success: true, message: data.message };
+  } catch (error: unknown) {
+    return { success: false, message: (error as Error).message };
   }
 }
+// ----------------------------------------------------------------------
+// Función: GET - Obtener todos los clientes
+// ----------------------------------------------------------------------

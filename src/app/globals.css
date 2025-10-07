@@ -46,16 +46,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-input {
-  width: 100%;
-  box-sizing: border-box;
-  transition: border-color 0.3s, box-shadow 0.3s;
 
-  &:focus {
-    border-color: #2F98BC;
-    box-shadow: 0 0 0 1px #2F98BC;
-  }
-}
 
 .btn-poseidon {
   font-family: Arial, Helvetica, sans-serif;

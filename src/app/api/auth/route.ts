@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     const [user] = await sql`
       SELECT id, email, username, role, password_hash
       FROM users
-      WHERE email = ${email}
+      WHERE email = ${email} 
     `;
     // 2. Si no se encuentra el usuario, devolver un error
     if (!user) {

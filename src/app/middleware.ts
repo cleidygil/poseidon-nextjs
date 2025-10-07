@@ -25,5 +25,5 @@ export async function middleware(request: NextRequest) {
 export const config = {
     // Aquí defines las rutas donde se ejecutará el middleware
     // Este ejemplo lo ejecuta en todas las rutas excepto en archivos estáticos
-    matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+    matcher: ['/((?|_next/static|_next/image|favicon.ico).*)'],
 };

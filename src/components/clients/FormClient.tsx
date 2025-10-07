@@ -1,6 +1,6 @@
 "use client";
 
-import { FunctionComponent, useState } from "react";
+import { FunctionComponent, useEffect, useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,6 +27,9 @@ import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { Days } from "@/types";
 import { daysItems } from "@/lib/days";
 import { formSchemaClient } from "@/lib/schemas/ClientSchema";
+import { fetchAllTariffs } from "@/lib/services/tariffs/tariffServices";
+import { postClients } from "@/lib/services/clients/clientsServices";
+import { toast } from "sonner";
 
 interface FormClientProps {
   data?: Partial<unknown>;
@@ -35,13 +38,40 @@ interface FormClientProps {
 const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
   const [days, setDays] = useState<Days[]>(daysItems);
   const { tariffs, setTariff } = useStore();
+  const [error, setError] = useState<string | null>(null);
+
   const form = useForm<z.infer<typeof formSchemaClient>>({
     resolver: zodResolver(formSchemaClient),
   });
-  const getTariff = () => {};
-  const onSubmit = (values: z.infer<typeof formSchemaClient>) => {
-    console.log(values);
+  const getTariff = async () => {
+    try {
+      const res = await fetchAllTariffs();
+      setTariff(res);
+    } catch (err: any) {
+      setError(err.message || "Fallo al cargar la lista.");
+    }
   };
+  const onSubmit = async (values: z.infer<typeof formSchemaClient>) => {
+    console.log(values);
+    try {
+      const body = values;
+      const result = await postClients(body);
+      if (result.success) {
+        toast.success(result.message || "Registro exitoso");
+      } else {
+        toast.error(result.message || "Error al registrar");
+      }
+    } catch (error: unknown) {}
+  };
+  useEffect(() => {
+    toast("PruebaNueva", {
+      action: {
+        label: "X",
+        onClick: () => {},
+      },
+    });
+    getTariff();
+  }, []);
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -52,7 +82,11 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
             <FormItem>
               <FormLabel>Nombre</FormLabel>
               <FormControl>
-                <Input placeholder="Nombre del Cliente" {...field} />
+                <Input
+                  placeholder="Nombre del Cliente"
+                  value={field.value}
+                  onChange={field.onChange}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -65,7 +99,11 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
             <FormItem>
               <FormLabel>Teléfono</FormLabel>
               <FormControl>
-                <Input placeholder="04XXXXXXXXX" {...field} />
+                <Input
+                  placeholder="04XXXXXXXXX"
+                  value={field.value}
+                  onChange={field.onChange}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -78,7 +116,11 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
             <FormItem>
               <FormLabel>Dirección</FormLabel>
               <FormControl>
-                <Input placeholder="Sector ..." {...field} />
+                <Input
+                  placeholder="Sector ..."
+                  value={field.value}
+                  onChange={field.onChange}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -118,15 +160,16 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {tariffs && tariffs.length > 0 ? (
-                    tariffs.map((tariff) => (
-                      <SelectItem key={tariff.id} value={tariff.id.toString()}>
-                        {tariff.name}
-                      </SelectItem>
-                    ))
-                  ) : (
-                    <SelectItem value="Secundario">Secundario</SelectItem>
-                  )}
+                  {tariffs && tariffs.length > 0
+                    ? tariffs.map((tariff) => (
+                        <SelectItem
+                          key={tariff.id}
+                          value={tariff.id.toString()}
+                        >
+                          {tariff.name + " / $" + tariff.cost}
+                        </SelectItem>
+                      ))
+                    : ""}
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -159,7 +202,7 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
             </FormItem>
           )}
         ></FormField>
-        <Button type="submit" className="py-2 w-full btn-poseidon">
+        <Button type="submit" className="py-4 w-full btn-poseidon">
           Guardar
         </Button>
       </form>
