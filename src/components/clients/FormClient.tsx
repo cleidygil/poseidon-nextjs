@@ -24,22 +24,24 @@ import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { useStore } from "@/lib/stores/store";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
-import { Days } from "@/types";
+import { Client, Days } from "@/types";
 import { daysItems } from "@/lib/days";
 import { formSchemaClient } from "@/lib/schemas/ClientSchema";
 import { fetchAllTariffs } from "@/lib/services/tariffs/tariffServices";
 import { postClients } from "@/lib/services/clients/clientsServices";
 import { toast } from "sonner";
+import { useAuth } from "@/context/auth-context";
+import { useRouter } from "next/navigation";
 
 interface FormClientProps {
-  data?: Partial<unknown>;
+  data: Client | undefined;
 }
 
 const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
+  const { user } = useAuth();
   const [days, setDays] = useState<Days[]>(daysItems);
   const { tariffs, setTariff } = useStore();
-  const [error, setError] = useState<string | null>(null);
-
+  const router = useRouter();
   const form = useForm<z.infer<typeof formSchemaClient>>({
     resolver: zodResolver(formSchemaClient),
   });
@@ -48,28 +50,27 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
       const res = await fetchAllTariffs();
       setTariff(res);
     } catch (err: any) {
-      setError(err.message || "Fallo al cargar la lista.");
+      toast.error(err.message || "Fallo al cargar la lista.");
     }
   };
   const onSubmit = async (values: z.infer<typeof formSchemaClient>) => {
-    console.log(values);
     try {
-      const body = values;
+
+      const body = {...values, user_id: user?.id, status_id: 1 };
       const result = await postClients(body);
       if (result.success) {
         toast.success(result.message || "Registro exitoso");
+        router.back()
       } else {
         toast.error(result.message || "Error al registrar");
       }
     } catch (error: unknown) {}
   };
   useEffect(() => {
-    toast("PruebaNueva", {
-      action: {
-        label: "X",
-        onClick: () => {},
-      },
-    });
+    console.log(data, 'data')
+    if (data) {
+      form.setValue('name', data.name ||'')
+    }
     getTariff();
   }, []);
   return (
@@ -84,7 +85,7 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
               <FormControl>
                 <Input
                   placeholder="Nombre del Cliente"
-                  value={field.value}
+                  value={field.value?.toUpperCase()}
                   onChange={field.onChange}
                 />
               </FormControl>
@@ -118,7 +119,7 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
               <FormControl>
                 <Input
                   placeholder="Sector ..."
-                  value={field.value}
+                  value={field.value?.toUpperCase()}
                   onChange={field.onChange}
                 />
               </FormControl>

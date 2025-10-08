@@ -11,7 +11,6 @@ export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams;
     const search = searchParams.get('search') || undefined; // El valor, o undefined si no existe
     const status = searchParams.get('status') || undefined;
-    console.log(searchParams.get('search'), 'searchParams')
     let clients;
 
     if (search || status) {
@@ -45,14 +44,14 @@ export async function POST(request: NextRequest) {
   try {
     // 1. Extraer y Validar el cuerpo de la petición (Lógica HTTP)
     const body = await request.json();
-    const { name, phone, address, client_type, days_service, tariff_id } = body;
+    const { name, phone, address, client_type, days_service, tariff_id, user_id, status_id } = body;
 
     if (!name || !phone || !address || !client_type || !days_service || !tariff_id) {
       return NextResponse.json({ message: 'Faltan campos requeridos' }, { status: 400 });
     }
 
     // 2. Llamar a la función del servicio con los datos limpios
-    const newUser = await createClient({ name, phone, address, client_type, days_service, tariff_id, status_id: 1 });
+    const newUser = await createClient({ name, phone, address, client_type, days_service, tariff_id, status_id, user_id });
 
     // 3. Devolver la respuesta de éxito
     return NextResponse.json({ data: newUser, message: 'Cliente creado exitosamente' }, { status: 201 });
@@ -61,26 +60,13 @@ export async function POST(request: NextRequest) {
     // 4. Manejar errores
     console.error("Error en el manejador POST /api/clients:", error);
     // Errores específicos (ej. Cliente ya existe) pueden mapearse a 400 o 409
-    if (error instanceof Error && error.message.includes("Cliente no encontrado")) {
+    if (error instanceof Error && error.message.includes("Cliente ya existe")) {
       return NextResponse.json({ message: error.message }, { status: 404 });
     }
     return NextResponse.json(
-      { message: 'Error al procesar la solicitud' },
+      { message: error instanceof Error && error.message|| 'Error al procesar la solicitud' },
       { status: 500 }
     );
   }
 }
 
-// Para rutas con parámetros dinámicos (ej: /api/users/[id]/route.ts),
-// la función GET, PATCH o DELETE recibe el objeto 'params' de Next.js:
-/*
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
-  try {
-    const userId = params.id; // Extrae el parámetro de la ruta
-    const user = await getUserById(userId);
-    return NextResponse.json({ data: user }, { status: 200 });
-  } catch (error) {
-    // ... manejo de errores
-  }
-}
-*/

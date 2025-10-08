@@ -6,6 +6,7 @@ import { useStore } from "@/lib/stores/store";
 import { PlusIcon, Search, UsersIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 const ClientsPage = () => {
   const { clients, setClients } = useStore();
@@ -18,7 +19,7 @@ const ClientsPage = () => {
       // setIsLoading(false);
     } catch (err: any) {
       // setIsLoading(false);
-      setError(err.message || "Fallo al cargar la lista.");
+      toast.error(err.message || "Fallo al cargar la lista.");
     } finally {
       setIsLoading(false);
     }

@@ -8,7 +8,7 @@ export async function fetchAllTariffs() {
         'Content-Type': 'application/json',
       },
       // Puedes agregar caché si es necesario, pero fetch por defecto hace esto
-      // cache: 'no-store', 
+      cache: 'no-store', 
     });
 
     if (!response.ok) {

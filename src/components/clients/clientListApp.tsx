@@ -1,9 +1,9 @@
+"use client";
 import { Client } from "@/types";
 import { Badge } from "../ui/badge";
 import { ActionsClients } from "./actionsClients";
 import { Skeleton } from "../ui/skeleton";
 import React from "react";
-import Loading from "../ui/Loading";
 import LoadingSpinner from "../layout/loadingSpinner";
 
 interface Props {
@@ -11,11 +11,14 @@ interface Props {
   loading: boolean;
 }
 const ClientListApp = ({ items, loading }: Props) => {
+  const handleDelete = (id: number | string) => {
+    console.log(id, "id");
+  };
   return (
     <div className=" my-4 border-gray-200">
       <ul className="space-y-2">
         {loading ? (
-          <div >
+          <div>
             <LoadingSpinner />
           </div>
         ) : items.length > 0 && !loading ? (
@@ -31,7 +34,7 @@ const ClientListApp = ({ items, loading }: Props) => {
                     <Badge className="bg-green-500 text-white">
                       {client.client_type}
                     </Badge>
-                    <ActionsClients />
+                    <ActionsClients id={client.id} delete={handleDelete} />
                   </div>
                 </li>
               </div>

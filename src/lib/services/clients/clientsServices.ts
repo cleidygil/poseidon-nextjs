@@ -1,3 +1,4 @@
+import { CreateClientData } from "@/types/interface";
 import { ParamsClient } from "@/types/params";
 
 const API_BASE_URL = '/api/clients';
@@ -48,8 +49,15 @@ export async function fetchAllClientss(params?: ParamsClient) {
 // Función: POST - registrar clientes
 // ----------------------------------------------------------------------
 
-export async function postClients(body: unknown) {
+export async function postClients(body: CreateClientData) {
   try {
+    const { phone } = body
+    const existing = await fetchAllClientss({ search: phone })
+
+    if (existing.length > 0) {
+      throw new Error(`Este Cliente ya se encuentra registrado: ${existing[0].name} / ${existing[0].phone}`,);
+    }
+
     const response = await fetch('/api/clients', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -67,5 +75,33 @@ export async function postClients(body: unknown) {
   }
 }
 // ----------------------------------------------------------------------
-// Función: GET - Obtener todos los clientes
+// Función: GET - Obtener cliente ID
 // ----------------------------------------------------------------------
+export async function fetchClientByID(id: string) {
+  const finalUrl = url.toString().concat('/'+id); 
+  try {
+    // 2. Usar la URL completa con los parámetros
+    const response = await fetch(finalUrl, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      // 'no-store' puede ser útil para asegurar datos frescos
+      cache: 'no-store',
+    }); 
+
+    // ... El resto del manejo de la respuesta es correcto
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || `Error al obtener clientes: ${response.status}`);
+    }
+
+    const result = await response.json();
+    return result.data;
+
+  } catch (error) {
+    console.error("Error en la consulta de clientes:", error);
+    throw error;
+  }
+
+}
