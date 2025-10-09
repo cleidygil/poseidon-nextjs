@@ -1,6 +1,7 @@
 "use client";
 
 import FormClient from "@/components/clients/FormClient";
+import LoadingSpinner from "@/components/layout/loadingSpinner";
 import { Button } from "@/components/ui/button";
 import { fetchClientByID } from "@/lib/services/clients/clientsServices";
 import { useStore } from "@/lib/stores/store";
@@ -30,7 +31,7 @@ const EditClientPage = () => {
       const { id } = params;
       getClientById(id?.toString());
     }
-  }, [params.id]);
+  }, []);
   return (
     <div>
       <div className="flex items-center mb-4">
@@ -44,7 +45,7 @@ const EditClientPage = () => {
         </Button>
         <h1>Editar Cliente</h1>
       </div>
-      <FormClient data={clientId} />
+      {clientId ? <FormClient data={clientId} /> : <LoadingSpinner />}
     </div>
   );
 };

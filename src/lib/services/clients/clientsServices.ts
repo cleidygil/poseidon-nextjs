@@ -78,7 +78,7 @@ export async function postClients(body: CreateClientData) {
 // Función: GET - Obtener cliente ID
 // ----------------------------------------------------------------------
 export async function fetchClientByID(id: string) {
-  const finalUrl = url.toString().concat('/'+id); 
+  const finalUrl = url.toString().concat('/' + id);
   try {
     // 2. Usar la URL completa con los parámetros
     const response = await fetch(finalUrl, {
@@ -88,7 +88,7 @@ export async function fetchClientByID(id: string) {
       },
       // 'no-store' puede ser útil para asegurar datos frescos
       cache: 'no-store',
-    }); 
+    });
 
     // ... El resto del manejo de la respuesta es correcto
     if (!response.ok) {
@@ -103,5 +103,26 @@ export async function fetchClientByID(id: string) {
     console.error("Error en la consulta de clientes:", error);
     throw error;
   }
+}
+// ----------------------------------------------------------------------
+// Función: UPDATE - Actualizar cliente
+// ----------------------------------------------------------------------
+export async function updateClient(body: CreateClientData, id: string) {
+  const finalUrl = `${API_BASE_URL}/${id}`;
 
+  try {
+    const response = await fetch(finalUrl, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.message || 'Error al actualizar usuario.');
+    }
+    return { success: true, message: data.message  };
+  } catch (error: unknown) {
+    return { success: false, message: (error as Error).message };
+  }
 }

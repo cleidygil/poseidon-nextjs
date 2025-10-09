@@ -1,5 +1,5 @@
 // api/users/route.ts (Route Handlers en Next.js App Router)
-import { createClient, getAllClients, getClientsBySearchAndStatus } from '@/lib/services/clients/clientsQuery';
+import { createClientSql, getAllClientsSql, getClientsBySearchAndStatusSql } from '@/lib/services/clients/clientsQuery';
 import { NextRequest, NextResponse } from 'next/server';
 
 // ----------------------------------------------------------------------
@@ -15,10 +15,10 @@ export async function GET(request: NextRequest) {
 
     if (search || status) {
       // 2. Si hay parámetros, llama a la función de servicio con filtros
-      clients = await getClientsBySearchAndStatus({ search, status });
+      clients = await getClientsBySearchAndStatusSql({ search, status });
     } else {
       // 3. Si no hay parámetros, llama a la función sin filtros
-      clients = await getAllClients();
+      clients = await getAllClientsSql();
     }
 
     return NextResponse.json({ data: clients }, { status: 200 });
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 2. Llamar a la función del servicio con los datos limpios
-    const newUser = await createClient({ name, phone, address, client_type, days_service, tariff_id, status_id, user_id });
+    const newUser = await createClientSql({ name, phone, address, client_type, days_service, tariff_id, status_id, user_id });
 
     // 3. Devolver la respuesta de éxito
     return NextResponse.json({ data: newUser, message: 'Cliente creado exitosamente' }, { status: 201 });

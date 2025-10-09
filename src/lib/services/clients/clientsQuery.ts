@@ -10,7 +10,7 @@ import { CreateClientData } from '@/types/interface';
 // ----------------------------------------------------------------------
 // Función: GET - Obtener todos los clientes
 // ----------------------------------------------------------------------
-export async function getAllClients() {
+export async function getAllClientsSql() {
   // Lógica de DB pura. No conoce Next.js o HTTP.
   try {
     const clients = await db.query('SELECT * FROM clients');
@@ -25,7 +25,7 @@ export async function getAllClients() {
 // ----------------------------------------------------------------------
 // Función: GET - Obtener un cliente por ID (Manejo de Parámetros)
 // ----------------------------------------------------------------------
-export async function getClientById(clientId: string) {
+export async function getClientByIdSql(clientId: string) {
   // Recibe un parámetro limpio
   const Client = await db.query('SELECT * FROM clients WHERE id = $1', [clientId]);
 
@@ -40,7 +40,7 @@ export async function getClientById(clientId: string) {
 // ----------------------------------------------------------------------
 // Función: GET - Obtener clientes filtrados por search y status
 // ----------------------------------------------------------------------
-export async function getClientsBySearchAndStatus(params: ParamsClient) {
+export async function getClientsBySearchAndStatusSql(params: ParamsClient) {
   const { search, status } = params;
 
   let query = 'SELECT * FROM clients WHERE 1=1';
@@ -83,11 +83,31 @@ export async function getClientsBySearchAndStatus(params: ParamsClient) {
 // Función: POST - Crear un nuevo usuario (Manejo de Cuerpo/Body)
 // ----------------------------------------------------------------------
 
-export async function createClient(data: CreateClientData) {
+export async function createClientSql(data: CreateClientData) {
   const result = await db.query(
     'INSERT INTO clients (name, phone, address, client_type, days_service, tariff_id, status_id, user_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *',
     [data.name, data.phone, data.address, data.client_type, data.days_service, data.tariff_id, data.status_id, data.user_id]
   );
 
   return result.rows[0];
+}
+
+// ----------------------------------------------------------------------
+// Función: UPDATE - Actualizar un usuario (Manejo de Cuerpo/Body)
+// ----------------------------------------------------------------------
+
+export async function updateClientSql(data: CreateClientData, id: string) {
+  try {
+    const result = await db.query(
+      `UPDATE clients SET name = $2, phone =$3, address = $4, client_type = $5, days_service = $6, tariff_id = $7, status_id = $8, user_id = $9 , updated_at = NOW() WHERE  id= $1 RETURNING *`,
+      [id, data.name, data.phone, data.address, data.client_type, data.days_service, data.tariff_id, data.status_id, data.user_id]
+    );
+    if (result.rows.length === 0) {
+      throw new Error(`No se encontró el cliente con ID: ${id} para actualizar.`);
+    }
+    return result.rows[0]; // Devuelve el cliente actualizado (si usaste RETURNING)
+  } catch (error) {
+    console.error("Error al actualizar cliente:", error);
+    throw new Error("Fallo en la base de datos al actualizar el cliente.");
+  }
 }
