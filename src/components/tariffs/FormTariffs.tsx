@@ -98,8 +98,8 @@ const FormTariff: FunctionComponent<FormTariffProps> = ({ data }) => {
               <FormLabel>Costo</FormLabel>
               <FormControl>
                 <Input
-                  type="number"
                   {...field}
+                  type="number"
                   placeholder="Costo"
                   value={Number(field.value)}
                   onChange={field.onChange}
