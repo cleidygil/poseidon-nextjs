@@ -29,7 +29,7 @@ const TariffsPage = () => {
 
   return (
     <div>
-      <div className="flex items-center mb-4 space-x-2">
+      <div className="flex items-center my-4 space-x-2">
         <Award className="h-5 w-5 text-gray-500 " />
         <span className="text-lg text-gray-600">Tarifas</span>
       </div>

@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased relative min-h-screen `}>
+      <body className={`${inter.className} antialiased relative min-h-screen m-0 p-0`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -27,7 +27,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <AuthProvider>
-            <div className="absolute top-[4rem] right-0 z-50">
+            <div className="fixed top-[5rem] right-0 z-50">
               <ModeToggle />
             </div>
             {/* <ErrorBoundary fallback={<ErrorFallback />}>{children}</ErrorBoundary> */}

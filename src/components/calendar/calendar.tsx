@@ -1,127 +1,87 @@
-// 'use client'
+"use client";
 
-// import { useState } from 'react'
-// import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, isToday } from 'date-fns'
-// import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
-// import { useStore } from '@/lib/store'
-// import { ReminderModal } from './reminder-modal'
+// 1. Importa React y useState (si necesitas manejar el estado, lo cual harás)
+import React, { useState } from "react";
 
-// export function Calendar() {
-//   const [currentMonth, setCurrentMonth] = useState(new Date())
-//   const [isModalOpen, setIsModalOpen] = useState(false)
-//   const [selectedDay, setSelectedDay] = useState<Date | null>(null)
-  
-//   const { reminders, setSelectedDate } = useStore()
+// 2. Importa el componente y sus estilos
+import { Calendar, dateFnsLocalizer } from "react-big-calendar";
+import "react-big-calendar/lib/css/react-big-calendar.css";
 
-//   const monthStart = startOfMonth(currentMonth)
-//   const monthEnd = endOfMonth(currentMonth)
-//   const days = eachDayOfInterval({ start: monthStart, end: monthEnd })
+// 3. Importa los métodos necesarios de date-fns
+import format from "date-fns/format";
+import parse from "date-fns/parse";
+import { startOfWeek } from "date-fns/startOfWeek";
+import { getDay } from "date-fns/getDay";
+import { es } from "date-fns/locale/es"; // Importa el idioma español
 
-//   const nextMonth = () => setCurrentMonth(prev => new Date(prev.getFullYear(), prev.getMonth() + 1))
-//   const prevMonth = () => setCurrentMonth(prev => new Date(prev.getFullYear(), prev.getMonth() - 1))
+// ==========================================================
+// 4. Configuración del Localizer
+// Esto le dice al calendario cómo manejar las fechas y el idioma.
+// ==========================================================
+const locales = {
+  es
+};
 
-//   const handleDayClick = (day: Date) => {
-//     setSelectedDate(day)
-//     setSelectedDay(day)
-//     setIsModalOpen(true)
-//   }
+const localizer = dateFnsLocalizer({
+  format,
+  parse,
+  startOfWeek,
+  getDay,
+  locales,
+});
 
-//   const getRemindersForDay = (day: Date) => {
-//     return reminders.filter(reminder => isSameDay(new Date(reminder.date), day))
-//   }
+// ==========================================================
+// 5. Datos de Prueba (Simulando citas de tu proyecto)
+// ==========================================================
+const myEventsList = [
+  {
+    title: "Cita con Cliente A - Facturar 2h",
+    start: new Date(2025, 9, 15, 10, 0, 0), // Octubre 15, 10:00 AM
+    end: new Date(2025, 9, 15, 12, 0, 0), // Octubre 15, 12:00 PM
+    allDay: false,
+  },
+  {
+    title: "Reunión de equipo",
+    start: new Date(2025, 9, 17), // Todo el día
+    end: new Date(2025, 9, 17),
+    allDay: true,
+  },
+];
 
-//   return (
-//     <div className="bg-white rounded-lg shadow-lg p-6">
-//       {/* Header del calendario */}
-//       <div className="flex items-center justify-between mb-6">
-//         <h2 className="text-2xl font-bold text-gray-900">
-//           {format(currentMonth, 'MMMM yyyy')}
-//         </h2>
-//         <div className="flex items-center space-x-4">
-//           <button onClick={prevMonth} className="p-2 hover:bg-gray-100 rounded">
-//             <ChevronLeft className="w-5 h-5" />
-//           </button>
-//           <button onClick={nextMonth} className="p-2 hover:bg-gray-100 rounded">
-//             <ChevronRight className="w-5 h-5" />
-//           </button>
-//           <button 
-//             onClick={() => setIsModalOpen(true)}
-//             className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
-//           >
-//             <Plus className="w-4 h-4" />
-//             <span>Nuevo Recordatorio</span>
-//           </button>
-//         </div>
-//       </div>
+// ==========================================================
+// 6. Componente Principal
+// ==========================================================
+export default function CalendarComponent() {
+  // Puedes usar useState para manejar los eventos reales de tu base de datos
+  const [events, setEvents] = useState(myEventsList);
 
-//       {/* Grid de días */}
-//       <div className="grid grid-cols-7 gap-1 mb-4">
-//         {['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'].map(day => (
-//           <div key={day} className="text-center font-medium text-gray-500 py-2">
-//             {day}
-//           </div>
-//         ))}
-//       </div>
-
-//       <div className="grid grid-cols-7 gap-1">
-//         {days.map(day => {
-//           const dayReminders = getRemindersForDay(day)
-//           return (
-//             <div
-//               key={day.toISOString()}
-//               onClick={() => handleDayClick(day)}
-//               className={`
-//                 min-h-[100px] p-2 border rounded-lg cursor-pointer transition-colors
-//                 ${isToday(day) ? 'bg-blue-50 border-blue-200' : 'border-gray-200 hover:border-blue-300'}
-//                 ${isSameDay(day, new Date()) ? 'ring-2 ring-blue-500' : ''}
-//               `}
-//             >
-//               <div className="flex justify-between items-center mb-1">
-//                 <span className={`
-//                   text-sm font-medium
-//                   ${isToday(day) ? 'text-blue-600' : 'text-gray-700'}
-//                 `}>
-//                   {format(day, 'd')}
-//                 </span>
-//               </div>
-              
-//               {/* Recordatorios del día */}
-//               <div className="space-y-1">
-//                 {dayReminders.slice(0, 3).map(reminder => (
-//                   <div
-//                     key={reminder.id}
-//                     className="text-xs p-1 rounded bg-blue-100 text-blue-800 truncate"
-//                   >
-//                     {reminder.title}
-//                   </div>
-//                 ))}
-//                 {dayReminders.length > 3 && (
-//                   <div className="text-xs text-gray-500">
-//                     +{dayReminders.length - 3} más
-//                   </div>
-//                 )}
-//               </div>
-//             </div>
-//           )
-//         })}
-//       </div>
-
-//       {/* Modal para agregar recordatorio */}
-//       <ReminderModal 
-//         isOpen={isModalOpen}
-//         onClose={() => {
-//           setIsModalOpen(false)
-//           setSelectedDay(null)
-//         }}
-//         selectedDate={selectedDay}
-//       />
-//     </div>
-//   )
-// }
-const CalendarComponent = () => {
-  return (  <div>
-    Calendar
-  </div>);
+  return (
+    <div className="py-2">
+      {/* Es CRÍTICO establecer una altura al contenedor */}
+      <Calendar
+        localizer={localizer}
+        events={events} // Tus datos de citas
+        startAccessor="start" // Propiedad que indica el inicio del evento
+        endAccessor="end" // Propiedad que indica el fin del evento
+        style={{ height: 600 }} // Estilo interno del calendario
+        messages={{
+          next: "Sig",
+          previous: "Ant",
+          today: "Hoy",
+          month: "Mes",
+          week: "Semana",
+          day: "Día",
+          agenda: "Agenda",
+          date: "Fecha",
+          time: "Hora",
+          event: "Evento",
+        }}
+        // Opcional: Define la vista inicial que quieres mostrar (ej: 'week' o 'month')
+        defaultView="week"
+        onView={() => setEvents(events)}
+        // Opcional: Para empezar la semana en lunes (default es domingo)
+        // firstDayOfWeek={1}
+      />
+    </div>
+  );
 }
- 
-export default CalendarComponent;

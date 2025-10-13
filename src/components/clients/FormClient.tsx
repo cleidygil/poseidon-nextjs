@@ -233,7 +233,7 @@ const FormClient: FunctionComponent<FormClientProps> = ({ data }) => {
                     key={day.id}
                     value={String(day.acronym)}
                     aria-label={day.name}
-                    className="flex size-[35px] items-center justify-center rounded bg-white leading-4 text-mauve11  shadow-blackA4 hover:bg-violet3  data-[state=on]:bg-cyan-600 data-[state=on]:text-white"
+                    className="flex size-[35px] items-center justify-center rounded bg-white leading-4 dark:text-gray-800  shadow-blackA4 hover:bg-violet3  data-[state=on]:bg-cyan-600 data-[state=on]:text-white"
                   >
                     {day.acronym}
                   </ToggleGroupItem>
