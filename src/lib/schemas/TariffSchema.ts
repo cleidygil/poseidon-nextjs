@@ -6,7 +6,7 @@ export const formSchemaTariff = z.object({
         .string({ message: "Campo obligatorio" })
         .max(100, { message: "Máximo 100 digítos" }),
     cost: z
-        .string({ message: "Campo obligatorio" }),
+        .number({message: "Campo numerico"}),
     status_id: z
         .boolean({ message: "Campo obligatorio" })
 });

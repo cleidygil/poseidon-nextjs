@@ -60,11 +60,11 @@ export interface InvoiceItem {
 }
 
 export interface Tariff {
-  id: number | string;
-  name: number;
-  cost: number;
+  id: number;
+  name: string;
+  cost:  string;
   description: string
-  status_id: string
+  status_id: number
 }
 
 export interface Days{

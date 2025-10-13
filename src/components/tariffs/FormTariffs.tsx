@@ -3,8 +3,8 @@ import { useAuth } from "@/context/auth-context";
 import { formSchemaTariff } from "@/lib/schemas/TariffSchema";
 import { Tariff } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/router";
-import { FunctionComponent } from "react";
+import { useRouter } from "next/navigation";
+import { FunctionComponent, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import {
@@ -20,6 +20,11 @@ import { Textarea } from "../ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "../ui/label";
 import { Button } from "../ui/button";
+import { toast } from "sonner";
+import {
+  postTariff,
+  updateTariff,
+} from "@/lib/services/tariffs/tariffServices";
 
 interface FormTariffProps {
   data?: Tariff | undefined;
@@ -27,34 +32,42 @@ interface FormTariffProps {
 
 const FormTariff: FunctionComponent<FormTariffProps> = ({ data }) => {
   const { user } = useAuth();
-  //   const router = useRouter();
+  const router = useRouter();
   const form = useForm<z.infer<typeof formSchemaTariff>>({
     resolver: zodResolver(formSchemaTariff),
     defaultValues: {
-      name: "",
-      description: "",
-      cost: "",
-      status_id: false,
+      status_id: true,
+      cost: 1,
     },
   });
   const onSubmit = async (values: z.infer<typeof formSchemaTariff>) => {
-    console.log(values);
-    //   try {
-    //     const body = { ...values, user_id: user?.id, status_id: 1 };
-    //     let result;
-    //     if (data) {
-    //       result = await updateClient(body, String(data.id));
-    //     } else {
-    //       result = await postClients(body);
-    //     }
-    //     if (result.success) {
-    //       toast.success(result.message);
-    //       router.back();
-    //     } else {
-    //       toast.error(result.message || "Error al registrar");
-    //     }
-    //   } catch (error: unknown) {}
+    try {
+      const body = {
+        ...values,
+        status_id: values.status_id ? 1 : 2,
+      };
+      let result;
+      if (data) {
+        result = await updateTariff(body, String(data.id));
+      } else {
+        result = await postTariff(body);
+      }
+      if (result.success) {
+        toast.success(result.message);
+        router.back();
+      } else {
+        toast.error(result.message || "Error al registrar");
+      }
+    } catch (error: unknown) {}
   };
+  useEffect(() => {
+    if (data) {
+      form.setValue("name", data.name || "");
+      form.setValue("description", data.description || "");
+      form.setValue("cost", Number(data.cost));
+      form.setValue("status_id", data.status_id == 1 ? true : false);
+    }
+  }, [data, form]);
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -85,10 +98,10 @@ const FormTariff: FunctionComponent<FormTariffProps> = ({ data }) => {
               <FormLabel>Costo</FormLabel>
               <FormControl>
                 <Input
+                  type="number"
                   {...field}
-                  type="text"
                   placeholder="Costo"
-                  value={field.value?.toUpperCase()}
+                  value={Number(field.value)}
                   onChange={field.onChange}
                 />
               </FormControl>
@@ -122,8 +135,10 @@ const FormTariff: FunctionComponent<FormTariffProps> = ({ data }) => {
             <FormItem className="flex ">
               <div className="flex items-center space-x-2">
                 <FormControl>
-                  <Switch checked={field.value}
-                      onCheckedChange={field.onChange} />
+                  <Switch
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  />
                 </FormControl>
                 <Label htmlFor="status">Estado</Label>
               </div>

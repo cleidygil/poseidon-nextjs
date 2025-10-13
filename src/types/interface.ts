@@ -13,5 +13,5 @@ export interface TariffData{
   name: string
   cost:number
   description:string
-  status_id: string
+  status_id: number
 }
