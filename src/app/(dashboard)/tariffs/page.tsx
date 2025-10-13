@@ -37,7 +37,7 @@ const TariffsPage = () => {
         <SearchClients handleSearch={handleTariffs} />
         <ListAllTariffs items={tariffs} loading={isLoading} />
         <Link
-          href="/tariff/add"
+          href="/tariffs/add"
           className="rounded-full bg-poseidon text-white p-2 fixed bottom-20 right-4"
         >
           <PlusIcon className="h-8 w-8" />

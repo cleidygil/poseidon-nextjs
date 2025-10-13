@@ -32,7 +32,7 @@ export default function RootLayout({
             </div>
             {/* <ErrorBoundary fallback={<ErrorFallback />}>{children}</ErrorBoundary> */}
             {children}
-            <Toaster position="top-center" richColors />
+            <Toaster position="top-center" expand={true} richColors />
           </AuthProvider>
         </ThemeProvider>
         </body>

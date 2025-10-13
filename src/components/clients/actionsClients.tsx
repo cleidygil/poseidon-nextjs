@@ -12,8 +12,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Link from "next/link";
 
-
-export function ActionsClients() {
+interface Props{
+  id: number | string
+  delete: (id: number | string)=> void
+}
+export function ActionsClients({id, delete: onDelete}:Props) {
   const [open, setOpen] = React.useState(false);
 
   return (
@@ -24,10 +27,16 @@ export function ActionsClients() {
       <DropdownMenuContent align="end" className="w-[200px]">
         <DropdownMenuGroup>
           <DropdownMenuItem  >
-            <Link className="w-full" href="/clients/edit" >Editar</Link>
+            <Link className="w-full" href={'/clients/'+id} >Editar</Link>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <Link className="w-full" href="/clients/delete">Eliminar</Link>
+           <button
+              className="w-full text-left"
+              type="button"
+              onClick={() => onDelete(id)}
+            >
+              Eliminar
+            </button>
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

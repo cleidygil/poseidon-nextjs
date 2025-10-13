@@ -10,6 +10,9 @@ type Props = {
 };
 
 export const ListAllTariffs = ({ items, loading }: Props) => {
+  const handleDelete = (id: number | string) => {
+    console.log(id, "id");
+  };
   return (
     <div className=" my-4 border-gray-200">
       <ul className="space-y-2">
@@ -22,21 +25,21 @@ export const ListAllTariffs = ({ items, loading }: Props) => {
           </div>
         )}
         {items.length > 0 && !loading ? (
-          items.map((client, key) => {
+          items.map((tariff, key) => {
             return (
               <div key={key}>
                 <li className="flex justify-between p-2 border rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer items-center">
                   <div>
-                    <p className="font-medium">{client.name}</p>
+                    <p className="font-medium">{tariff.name}</p>
                     <p className="text-sm text-gray-500">
-                      {client.description}
+                      {tariff.description}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge className="bg-green-500 text-white p-2">
-                      $ {client.cost}
+                      $ {tariff.cost}
                     </Badge>
-                    <ActionsButtons />
+                    <ActionsButtons id={String(tariff.id)} href={"/tariffs/"} delete={handleDelete} />
                   </div>
                 </li>
               </div>
