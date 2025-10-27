@@ -8,5 +8,8 @@ export const formSchemaTariff = z.object({
     cost: z
         .number({message: "Campo numerico"}),
     status_id: z
-        .boolean({ message: "Campo obligatorio" })
+        .boolean()
 });
+//.refine((val) => val === true, {
+//    message: "Campo requerido",
+//  })

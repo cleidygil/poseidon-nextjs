@@ -25,12 +25,12 @@ export interface Login {
 }
 export interface Reminder {
   id: string;
-  title: string;
+  client_id: string;
+  client_name?: string;
   description: string;
-  date: Date;
-  clientId?: string;
-  completed: boolean;
-  notification: boolean;
+  since: Date;
+  until: Date;
+  status_reminder: boolean;
 }
 
 export interface Debt {
@@ -62,12 +62,12 @@ export interface InvoiceItem {
 export interface Tariff {
   id: number;
   name: string;
-  cost:  string;
+  cost: string;
   description: string
   status_id: number
 }
 
-export interface Days{
+export interface Days {
   id: string,
   name: string,
   acronym: string

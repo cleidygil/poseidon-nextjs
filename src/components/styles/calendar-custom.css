@@ -1,0 +1,42 @@
+/* Quitar borde, usar sombreado sutil, y colores neutros */
+.rbc-toolbar button {
+  color: #333;
+  background-color: transparent;
+  border: none;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 8px 12px;
+  transition: all 0.2s;
+}
+
+.rbc-toolbar button:hover {
+  background-color: #f0f0f0; /* Gris claro al pasar el mouse */
+}
+
+/* Título de la vista actual (ej: "Octubre 2025") */
+.rbc-toolbar-label {
+  font-size: 1.5rem; /* Más grande y legible */
+  font-weight: 600;
+  color: #1f2937; /* Gris oscuro para elegancia */
+}
+/* Quita los bordes fuertes de la tabla */
+.rbc-month-view,
+.rbc-time-view {
+  border: none !important;
+}
+
+/* Bordes de las celdas - usa un color muy claro */
+.rbc-header,
+.rbc-row-segment,
+.rbc-day-bg,
+.rbc-date-cell {
+  border-color: #e5e7eb !important; /* Un gris muy sutil */
+}
+
+/* Colores de las cabeceras (Días de la semana) */
+.rbc-header {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #6b7280; /* Gris sutil */
+  border-bottom: 2px solid #e5e7eb !important;
+}

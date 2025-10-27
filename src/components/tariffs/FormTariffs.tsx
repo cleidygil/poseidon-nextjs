@@ -18,7 +18,6 @@ import {
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { Label } from "../ui/label";
 import { Button } from "../ui/button";
 import { toast } from "sonner";
 import {
@@ -131,16 +130,19 @@ const FormTariff: FunctionComponent<FormTariffProps> = ({ data }) => {
         <FormField
           control={form.control}
           name="status_id"
-          render={({ field }) => (
-            <FormItem className="flex ">
+          render={({ field, fieldState }) => (
+            <FormItem className="flex " data-invalid={fieldState.invalid}>
               <div className="flex items-center space-x-2">
-                <FormControl>
+                <FormControl >
                   <Switch
+                    id="status"
+                    name={field.name}
                     checked={field.value}
+                    aria-invalid={fieldState.invalid}
                     onCheckedChange={field.onChange}
                   />
                 </FormControl>
-                <Label htmlFor="status">Estado</Label>
+                <FormLabel htmlFor="status" >Estado</FormLabel>
               </div>
             </FormItem>
           )}
