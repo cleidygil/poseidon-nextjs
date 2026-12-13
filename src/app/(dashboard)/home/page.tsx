@@ -3,7 +3,9 @@ import ClientList from "@/components/clients/client-list";
 import StatsCards from "@/components/home/StatsCard";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner"
+
 const HomePage = () => {
+
   return (
     <div className="space-y-6">
       <div>
@@ -12,20 +14,7 @@ const HomePage = () => {
       </div>
 
       <StatsCards />
-      <Button
-      variant="outline"
-      onClick={() =>
-        toast("Event has been created", {
-          description: "Sunday, December 03, 2023 at 9:00 AM",
-          action: {
-            label: "Undo",
-            onClick: () => console.log("Undo"),
-          },
-        })
-      }
-    >
-      Show Toast
-    </Button>
+     
       <div>
         <div className="mt-4">
           <ClientList />

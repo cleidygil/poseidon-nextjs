@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+// @ts-ignore: Next.js provides the CSS module declarations for global styles.
 import "./globals.css";
 import { AuthProvider } from "@/context/auth-context";
 import { ModeToggle } from "@/components/layout/theme";
@@ -19,10 +20,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased relative min-h-screen m-0 p-0`}>
+      <body
+        className={`${inter.className} antialiased relative min-h-screen m-0 p-0`}
+      >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
@@ -35,7 +37,7 @@ export default function RootLayout({
             <Toaster position="top-center" expand={true} richColors />
           </AuthProvider>
         </ThemeProvider>
-        </body>
+      </body>
     </html>
   );
 }

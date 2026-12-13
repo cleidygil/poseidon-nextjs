@@ -16,6 +16,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
 import { AuthServices } from "@/lib/services/authServices";
 import { useAuthStore } from "@/lib/stores/authStore";
+import { toast } from "sonner";
 
 export default function LoginForm() {
   const { login } = useAuthStore();
@@ -35,9 +36,16 @@ export default function LoginForm() {
     const body = { email: formData.email, password_hash: formData.password };
     const result = await AuthServices(body);
     if (result.success) {
+      toast.success("¡Inicio de sesión exitoso!", {
+        description: "Bienvenido de nuevo.",
+      });
       setMessage(result.message || "¡Inicio de sesión exitoso!");
       login(result.token, result.user);
     } else {
+    
+      toast.error("Error en el inicio de sesión.", {
+        description: result.message || "Ocurrió un error durante el inicio de sesión.",
+      });
       setMessage(result.message || "Error en el inicio de sesión.");
       setLoading(false);
     }

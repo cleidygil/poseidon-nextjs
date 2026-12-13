@@ -45,7 +45,7 @@ export async function POST(request: Request) {
         //1. Validar los datos recibidos que sean co`rrectos
         if (!email || !password_hash || !username || !role) {
             return Response.json(
-                { success: false, error: 'Todos los campos son requeridos' },
+                { success: false, message: 'Todos los campos son requeridos' },
                 { status: 400 }
             );
         }
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
         const existingUser = await sql`SELECT id FROM users WHERE email = ${email}`;
         if (existingUser.length > 0) {
             return Response.json(
-                { success: false, error: 'Usuario ya existe' },
+                { success: false, message: 'Usuario ya existe' },
                 { status: 400 }
             );
         }

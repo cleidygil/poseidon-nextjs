@@ -10,6 +10,10 @@ CREATE TABLE IF NOT EXISTS roles (
 INSERT INTO roles (id, role_name, description) VALUES
 (1, 'Administradores', 'Usuario con todos los permisos'),
 (2, 'Usuarios', 'Usuario limitado')
+ON CONFLICT (id) DO UPDATE
+SET role_name = EXCLUDED.role_name,
+    description = EXCLUDED.description,
+    updated_at = CURRENT_TIMESTAMP;
 
 -- Tabla para usuarios
 CREATE TABLE IF NOT EXISTS users (
@@ -23,8 +27,13 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 INSERT INTO users (username, password_hash, email, role) VALUES
-('admin', '$2b$10$xF.PHLGhwvt1xyW78KF8uuHZ4nH0noVF/khgb0w8xnY3S9LEX1uU2', 'admin@example.com', 1),
-('Alcides Gonzalez', '$2a$12$lO/fsa03nWNmPpNynxsqbOyx6EnuX97uNNAn74nBYhFmS6d0Zax5m', 'alcides@example.com', 1);
+('admin', 'admin123', 'admin@example.com', 1),
+('Alcides Gonzalez', 'alcides123', 'alcides@example.com', 1)
+ON CONFLICT (username) DO UPDATE
+SET password_hash = EXCLUDED.password_hash,
+    email = EXCLUDED.email,
+    role = EXCLUDED.role,
+    updated_at = CURRENT_TIMESTAMP;
 
 -- Tabla para estados en general
 CREATE TABLE IF NOT EXISTS status (
@@ -35,14 +44,18 @@ CREATE TABLE IF NOT EXISTS status (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- Removido ON UPDATE
 );
 
-INSERT INTO status ( id, status_name, descripcion) VALUES
+INSERT INTO status (id, status_name, description) VALUES
 (1, 'ACTIVO', 'ACTIVO'),
 (2, 'INACTIVO', 'INACTIVO'),
 (3, 'RETIRADO', 'RETIRADO'),
 (4, 'MOROSO', 'MOROSO'),
 (5, 'NO PAGO', 'NO PAGO'),
 (6, 'ABONO', 'ABONO'),
-(7, 'PAGADO', 'PAGADO'),
+(7, 'PAGADO', 'PAGADO')
+ON CONFLICT (id) DO UPDATE
+SET status_name = EXCLUDED.status_name,
+    description = EXCLUDED.description,
+    updated_at = CURRENT_TIMESTAMP;
 
 -- Tabla para metodos de pago
 CREATE TABLE IF NOT EXISTS payment_methods (
@@ -55,7 +68,11 @@ CREATE TABLE IF NOT EXISTS payment_methods (
 INSERT INTO payment_methods (id, method_name, description) VALUES
 (1, 'BOLIVARES', 'BOLIVARES'),
 (2, 'PAGO MOVIL', 'PAGO MOVIL'),
-(3, 'DIVISAS', 'DIVISAS'),
+(3, 'DIVISAS', 'DIVISAS')
+ON CONFLICT (id) DO UPDATE
+SET method_name = EXCLUDED.method_name,
+    description = EXCLUDED.description,
+    updated_at = CURRENT_TIMESTAMP;
 -- Tabla para tarifas
 CREATE TABLE IF NOT EXISTS tariff (
     id SERIAL PRIMARY KEY,
@@ -67,7 +84,13 @@ CREATE TABLE IF NOT EXISTS tariff (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 INSERT INTO tariff (id, name, cost, description, status_id)
-VALUES (3, 'Tarifa Básica', 2.00, 'Tarifa para clientes principales', 1);
+VALUES (3, 'Tarifa Básica', 2.00, 'Tarifa para clientes principales', 1)
+ON CONFLICT (id) DO UPDATE
+SET name = EXCLUDED.name,
+    cost = EXCLUDED.cost,
+    description = EXCLUDED.description,
+    status_id = EXCLUDED.status_id,
+    updated_at = CURRENT_TIMESTAMP;
 
 -- Tabla para tasas bancarias
 CREATE TABLE IF NOT EXISTS rates_bank (
@@ -89,9 +112,9 @@ CREATE TABLE IF NOT EXISTS clients (
     days_service VARCHAR(100) NOT NULL, -- Se cambió a VARCHAR para permitir múltiples días (ej: 'L,M,V')
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    user_id INTEGER NOT NULL REFERENCES users (id)
+    user_id INTEGER NOT NULL REFERENCES users (id),
     status_id INTEGER NOT NULL REFERENCES status (id),
-    tariff_id INTEGER NOT NULL REFERENCES tariff (id), -- Se corrigió la referencia a la tabla 'tariff'
+    tariff_id INTEGER NOT NULL REFERENCES tariff (id)
 );
 
 -- Tabla para facturas
