@@ -35,7 +35,7 @@ import { formSchemaCalendar } from "@/lib/schemas/CalendarSchema";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import {  CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { format } from "path";
+import { format } from "date-fns";
 import { Calendar } from "../ui/calendar";
 
 interface FormCalendarProps {
@@ -57,6 +57,9 @@ const FormCalendar: FunctionComponent<FormCalendarProps> = ({
       status_reminder: false,
       since: new Date(),
       until: new Date(),
+      start_time: "08:00",
+      end_time: "09:00",
+      recurrence: "none",
     },
   });
   const onSubmit = async (values: z.infer<typeof formSchemaCalendar>) => {
@@ -66,8 +69,10 @@ const FormCalendar: FunctionComponent<FormCalendarProps> = ({
       };
       let result;
       if (data) {
+        console.log("Updating reminder with data:", body);
         // result = await updateTariff(body, String(data.id));
       } else {
+        console.log("Creating new reminder with values:", body);
         // result = await postTariff(body);
       }
       //   if (result.success) {
@@ -84,12 +89,15 @@ const FormCalendar: FunctionComponent<FormCalendarProps> = ({
       form.setValue("description", data.description || "");
       form.setValue("since", data.since);
       form.setValue("until", data.until);
+      form.setValue("start_time", data.start_time || "08:00");
+      form.setValue("end_time", data.end_time || "09:00");
+      form.setValue("recurrence", data.recurrence || "none");
       form.setValue("status_reminder", data.status_reminder);
     }
   }, [data, form]);
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 flex flex-col">
         <FormField
           control={form.control}
           name="client_id"
@@ -127,10 +135,64 @@ const FormCalendar: FunctionComponent<FormCalendarProps> = ({
         ></FormField>
         <FormField
           control={form.control}
+          name="start_time"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Hora de inicio</FormLabel>
+              <FormControl>
+                <Input type="time" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="end_time"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Hora de finalización</FormLabel>
+              <FormControl>
+                <Input type="time" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="recurrence"
+          render={({ field, fieldState }) => (
+            <FormItem>
+              <FormLabel>Repetición</FormLabel>
+              <Select
+                onValueChange={field.onChange}
+                value={field.value}
+                aria-invalid={fieldState.invalid}
+              >
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Seleccione la repetición" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="none">No se repite</SelectItem>
+                  <SelectItem value="daily">Diaria</SelectItem>
+                  <SelectItem value="weekly">Semanal</SelectItem>
+                  <SelectItem value="monthly">Mensual</SelectItem>
+                  <SelectItem value="yearly">Anual</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
           name="since"
           render={({ field }) => (
               <FormItem className="flex flex-col">
-              <FormLabel>Date of birth</FormLabel>
+              <FormLabel>Seleccion el dia</FormLabel>
               <Popover>
                 <PopoverTrigger asChild>
                   <FormControl>
@@ -150,20 +212,20 @@ const FormCalendar: FunctionComponent<FormCalendarProps> = ({
                     </Button>
                   </FormControl>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
+                <PopoverContent className="w-auto p-0" align="center">
                   <Calendar
                     mode="single"
                     selected={field.value}
                     onSelect={field.onChange}
                     disabled={(date) =>
-                      date > new Date() || date < new Date("1900-01-01")
+                      date < new Date() 
                     }
                     captionLayout="dropdown"
                   />
                 </PopoverContent>
               </Popover>
               <FormDescription>
-                Your date of birth is used to calculate your age.
+                Selecciona la fecha de inicio del recordatorio
               </FormDescription>
               <FormMessage />
             </FormItem>

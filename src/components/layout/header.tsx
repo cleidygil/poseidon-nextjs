@@ -5,6 +5,8 @@ import { NextPage } from "next";
 import { useEffect, useState } from "react";
 import { SidebarInset, SidebarTrigger, useSidebar } from "../ui/sidebar";
 import { Separator } from "../ui/separator";
+import { Rate } from "./rate";
+import Loading from "../ui/Loading";
 
 const Header: NextPage = () => {
   const { isMobile } = useSidebar();
@@ -45,10 +47,12 @@ const Header: NextPage = () => {
           ) : (
             ""
           )}
-          {/* <button onClick={() => toggleSidebar()}>Toggle Sidebar</button> */}
+        </div>
+        <div>
+          <Rate/>
         </div>
         <Avatar className="w-10 h-10 rounded-full bg-white text-gray-800 items-center justify-center flex">
-          <AvatarFallback>{userName.charAt(0)}</AvatarFallback>
+          <AvatarFallback>{userName?.charAt(0) || 'U'}</AvatarFallback>
         </Avatar>
       </div>
     </nav>

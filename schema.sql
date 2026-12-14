@@ -154,6 +154,20 @@ CREATE TABLE IF NOT EXISTS reminders (
     client_id INTEGER NOT NULL REFERENCES clients (id),
     since DATE NOT NULL,
     until DATE NOT NULL,
+    start_time TIME NOT NULL DEFAULT '08:00',
+    end_time TIME NOT NULL DEFAULT '09:00',
+    recurrence VARCHAR(10) NOT NULL DEFAULT 'none'
+        CHECK (recurrence IN ('none', 'daily', 'weekly', 'monthly', 'yearly')),
     description TEXT NOT NULL,
     status_reminder BOOLEAN DEFAULT FALSE
 );
+
+ALTER TABLE reminders
+    ADD COLUMN IF NOT EXISTS start_time TIME NOT NULL DEFAULT '08:00';
+
+ALTER TABLE reminders
+    ADD COLUMN IF NOT EXISTS end_time TIME NOT NULL DEFAULT '09:00';
+
+ALTER TABLE reminders
+    ADD COLUMN IF NOT EXISTS recurrence VARCHAR(10) NOT NULL DEFAULT 'none'
+        CHECK (recurrence IN ('none', 'daily', 'weekly', 'monthly', 'yearly'));

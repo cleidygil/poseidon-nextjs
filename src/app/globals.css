@@ -5,6 +5,7 @@
 @tailwind components;
 @tailwind utilities;
 @plugin "tailwindcss-animate";
+
 /* @import "tw-animate-css"; */
 @theme inline {
   --color-background: var(--background);
@@ -46,43 +47,40 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-
-
 .btn-poseidon {
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #2F98BC;
+  background-color: #2f98bc;
   color: white;
-  padding: 0.50rem 1.5rem;
+  padding: 0.5rem 1.5rem;
   border: none;
   border-radius: 0.375rem;
   cursor: pointer;
   transition: background-color 0.3s;
 
   &:hover {
-    background-color: background-color 0.3s #1E6F8C;
+    background-color: background-color 0.3s #1e6f8c;
   }
 
   &:disabled {
     background-color: #ccc;
     cursor: not-allowed;
   }
-
 }
 
 .bg-poseidon {
-  background-color: #2F98BC;
+  background-color: #2f98bc;
 }
 .text-poseidon {
-  color: #2F98BC;
+  color: #2f98bc;
 }
 .bg-poseidon-primary {
-  background-color: #2FBC99;
+  background-color: #2fbc99;
 }
 .bg-poseidon-secondary {
-  background-color: #BC522F;
+  background-color: #bc522f;
 }
 .bg-poseidon-other {
-  background-color: #2F52BC;
+  background-color: #2f52bc;
 }
 
 :root {
@@ -162,3 +160,4 @@
     @apply bg-background text-foreground;
   }
 }
+@import "react-big-calendar/lib/css/react-big-calendar.css";

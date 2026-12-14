@@ -1,27 +1,24 @@
 "use client";
 
-// 1. Importa React y useState (si necesitas manejar el estado, lo cual harás)
-import React, { useState } from "react";
-
-// 2. Importa el componente y sus estilos
+import React, { useEffect, useMemo, useState } from "react";
 import { Calendar, dateFnsLocalizer } from "react-big-calendar";
-import "react-big-calendar/lib/css/react-big-calendar.css";
-import "@/components/styles/calendar-custom.css";
+import {
+  addDays,
+  endOfMonth,
+  endOfWeek,
+  format,
+  getDay,
+  parse,
+  startOfDay,
+  startOfMonth,
+  startOfWeek,
+} from "date-fns";
+import { es } from "date-fns/locale/es";
+import { fetchAllClientss } from "@/lib/services/clients/clientsServices";
+import { Client } from "@/types";
+import Loading from "../ui/Loading";
 
-// 3. Importa los métodos necesarios de date-fns
-import format from "date-fns/format";
-import parse from "date-fns/parse";
-import { startOfWeek } from "date-fns/startOfWeek";
-import { getDay } from "date-fns/getDay";
-import { es } from "date-fns/locale/es"; // Importa el idioma español
-
-// ==========================================================
-// 4. Configuración del Localizer
-// Esto le dice al calendario cómo manejar las fechas y el idioma.
-// ==========================================================
-const locales = {
-  es
-};
+const locales = { es };
 
 const localizer = dateFnsLocalizer({
   format,
@@ -29,73 +26,144 @@ const localizer = dateFnsLocalizer({
   startOfWeek,
   getDay,
   locales,
-});
-const eventStyleGetter = (event: { type: any; }, start: any, end: any, isSelected: any) => {
-  let backgroundColor = '#3174AD'; // Color por defecto
+})
 
-  switch (event.type) {
-    case 'Facturable':
-      backgroundColor = '#4CAF50'; // Verde elegante para lo facturable
-      break;
-    case 'Interno':
-      backgroundColor = '#2196F3'; // Azul para reuniones internas
-      break;
-    // Puedes añadir más casos (e.g., 'Urgente': '#F44336')
-  }
-
-  const style = {
-    backgroundColor: backgroundColor,
-    borderRadius: '4px', // Esquinas redondeadas para un look moderno
-    opacity: 0.9,
-    color: 'white',
-    border: '0px',
-    display: 'block',
-    // Opcional: una sombra sutil
-    boxShadow: '0 1px 3px rgba(0,0,0,0.1)', 
-  };
-  
-  return {
-    style: style,
-  };
+const dayIndexByCode: Record<string, number> = {
+  D: 0,
+  L: 1,
+  Ma: 2,
+  Mi: 3,
+  J: 4,
+  V: 5,
+  S: 6,
 };
 
-// ==========================================================
-// 5. Datos de Prueba (Simulando citas de tu proyecto)
-// ==========================================================
-const myEventsList = [
-  {
-    title: "Cita con Cliente A - Facturar 2h",
-    start: new Date(2025, 9, 15, 10, 0, 0), // Octubre 15, 10:00 AM
-    end: new Date(2025, 9, 15, 12, 0, 0), // Octubre 15, 12:00 PM
-    allDay: false,
-     type: 'Facturable', // Añade otra categoría
-  },
-  {
-    title: "Reunión de equipo",
-    start: new Date(2025, 9, 17), // Todo el día
-    end: new Date(2025, 9, 17),
-    allDay: true,
-     type: 'Interno', // Añade otra categoría
-  },
-];
+interface CalendarEvent {
+  title: string;
+  start: Date;
+  end: Date;
+  allDay: true;
+  type: "Facturable";
+}
 
-// ==========================================================
-// 6. Componente Principal
-// ==========================================================
+interface VisibleRange {
+  start: Date;
+  end: Date;
+}
+
+function parseServiceDays(value: string | string[] | null | undefined): number[] {
+  const codes = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? value
+          .replace(/^\{|\}$/g, "")
+          .split(",")
+          .map((day) => day.trim().replace(/^"|"$/g, ""))
+      : [];
+
+  return codes
+    .map((code) => dayIndexByCode[code])
+    .filter((day): day is number => day !== undefined);
+}
+
+function getVisibleRange(range: Date[] | VisibleRange): VisibleRange | null {
+  if (Array.isArray(range)) {
+    if (range.length === 0) return null;
+    return { start: range[0], end: range[range.length - 1] };
+  }
+  return { start: range.start, end: range.end };
+}
+
+function getEvents(clients: Client[], range: VisibleRange): CalendarEvent[] {
+  const events: CalendarEvent[] = [];
+  const serviceDaysByClient = clients.map((client) => ({
+    client,
+    days: parseServiceDays(client.days_service),
+  }));
+  const firstDay = startOfDay(range.start);
+  const lastDay = startOfDay(range.end);
+
+  for (let date = firstDay; date <= lastDay; date = addDays(date, 1)) {
+    for (const { client, days } of serviceDaysByClient) {
+      if (days.includes(date.getDay())) {
+        events.push({
+          title: client.name,
+          start: date,
+          end: date,
+          allDay: true,
+          type: "Facturable",
+        });
+      }
+    }
+  }
+
+  return events;
+}
+
+const eventStyleGetter = (event: CalendarEvent) => ({
+  style: {
+    backgroundColor: event.type === "Facturable" ? "#4CAF50" : "#3174AD",
+    borderRadius: "4px",
+    opacity: 0.9,
+    color: "white",
+    border: "0px",
+    display: "block",
+    boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
+  },
+});
+
 export default function CalendarComponent() {
-  // Puedes usar useState para manejar los eventos reales de tu base de datos
-  const [events, setEvents] = useState(myEventsList);
+  const [clients, setClients] = useState<Client[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [visibleRange, setVisibleRange] = useState<VisibleRange>(() => {
+    const today = new Date();
+    return {
+      start: startOfWeek(startOfMonth(today), { weekStartsOn: 0 }),
+      end: endOfWeek(endOfMonth(today), { weekStartsOn: 0 }),
+    };
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadClients() {
+      try {
+        const result = await fetchAllClientss();
+        if (!cancelled) setClients(result);
+      } catch (error) {
+        if (!cancelled) {
+          setLoadError(
+            error instanceof Error ? error.message : "No se pudieron cargar los clientes."
+          );
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    void loadClients();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const events = useMemo(
+    () => getEvents(clients, visibleRange),
+    [clients, visibleRange]
+  );
 
   return (
     <div className="py-2">
-      {/* Es CRÍTICO establecer una altura al contenedor */}
+      {loading && <Loading />}
+      {loadError && <p role="alert">{loadError}</p>}
       <Calendar
         eventPropGetter={eventStyleGetter}
         localizer={localizer}
-        events={events} // Tus datos de citas
-        startAccessor="start" // Propiedad que indica el inicio del evento
-        endAccessor="end" // Propiedad que indica el fin del evento
-        style={{ height: '70vh', width: '85vw', padding: 0}} // Estilo interno del calendario
+        events={events}
+        startAccessor="start"
+        endAccessor="end"
+        style={{ height: "70vh", width: "85vw", padding: 0 }}
         messages={{
           next: "Sig",
           previous: "Ant",
@@ -106,13 +174,13 @@ export default function CalendarComponent() {
           agenda: "Agenda",
           date: "Fecha",
           time: "Hora",
-          event: "Evento",
+          event: "Cliente",
         }}
-        // Opcional: Define la vista inicial que quieres mostrar (ej: 'week' o 'month')
-        // defaultView="week"
-        onView={() => setEvents(events)}
-        // Opcional: Para empezar la semana en lunes (default es domingo)
-        // firstDayOfWeek={1}
+        defaultView="week"
+        onRangeChange={(range) => {
+          const nextRange = getVisibleRange(range);
+          if (nextRange) setVisibleRange(nextRange);
+        }}
       />
     </div>
   );

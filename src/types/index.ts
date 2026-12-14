@@ -30,6 +30,9 @@ export interface Reminder {
   description: string;
   since: Date;
   until: Date;
+  start_time?: string;
+  end_time?: string;
+  recurrence?: "none" | "daily" | "weekly" | "monthly" | "yearly";
   status_reminder: boolean;
 }
 
